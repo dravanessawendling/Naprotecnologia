@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NaProTecnologia — Formação Médica Completa</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1a14;--ink2:#243b2d;--ink3:#3d5c47;
+  --sage:#6b8f71;--sage2:#9ab89f;--sage3:#c8dccb;
+  --gold:#c9942a;--gold2:#e8b84b;--gold3:#f5d98a;
+  --cream:#f8f4ed;--warm:#fdfaf6;--white:#ffffff;
+  --red:#8b3a2e;--red2:#c05a46;
+  --border:rgba(15,26,20,.12);--border2:rgba(15,26,20,.06);
+  --shadow:0 4px 24px rgba(15,26,20,.08);
+  --shadow2:0 12px 48px rgba(15,26,20,.14);
+  --r:8px;--r2:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',sans-serif;background:var(--warm);color:var(--ink);line-height:1.6;overflow-x:hidden}
+
+/* ── SIDEBAR ─────────────────────────────── */
+.sidebar{
+  position:fixed;top:0;left:0;width:280px;height:100vh;
+  background:var(--ink);overflow-y:auto;z-index:100;
+  display:flex;flex-direction:column;
+  transition:transform .3s ease;
+  scrollbar-width:thin;scrollbar-color:var(--ink3) transparent;
+}
+.sidebar::-webkit-scrollbar{width:3px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--ink3);border-radius:2px}
+
+.sb-brand{padding:28px 22px 20px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sb-brand .eyebrow{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);font-weight:500;margin-bottom:8px}
+.sb-brand h1{font-family:'Playfair Display',serif;font-size:19px;color:#fff;line-height:1.3;font-weight:600}
+.sb-brand .sub{font-size:10.5px;color:rgba(255,255,255,.3);margin-top:4px;font-weight:300}
+
+.sb-prog{padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.05)}
+.sb-prog .row{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.35);margin-bottom:7px}
+.prog-track{height:2px;background:rgba(255,255,255,.07);border-radius:1px}
+.prog-fill{height:100%;background:var(--gold);border-radius:1px;transition:width .6s ease}
+
+.sb-nav{padding:8px 0;flex:1}
+.ni{display:flex;align-items:flex-start;gap:10px;padding:9px 22px;cursor:pointer;border-left:2px solid transparent;transition:all .18s;text-decoration:none}
+.ni:hover{background:rgba(255,255,255,.04)}
+.ni.active{background:rgba(201,148,42,.1);border-left-color:var(--gold)}
+.ni.done .nn{background:var(--sage);color:#fff}
+.nn{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);color:rgba(255,255,255,.35);font-size:9.5px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:all .2s}
+.ni.active .nn{background:var(--gold);color:var(--ink)}
+.nt strong{display:block;font-size:11px;font-weight:500;color:rgba(255,255,255,.75);line-height:1.4;margin-bottom:1px}
+.nt span{font-size:9.5px;color:rgba(255,255,255,.25);font-weight:300}
+.ni.active .nt strong{color:#fff}
+
+/* ── MAIN ─────────────────────────────────── */
+.main{margin-left:280px;min-height:100vh}
+.mod{display:none;animation:fadeUp .4s ease}
+.mod.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HERO ─────────────────────────────────── */
+.hero{
+  background:var(--ink);
+  padding:72px 64px 64px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 50%,rgba(201,148,42,.08) 0%,transparent 60%);
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.hero .ey{font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font-weight:500;margin-bottom:16px;position:relative}
+.hero h2{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:14px;max-width:640px;position:relative}
+.hero h2 em{color:var(--gold2);font-style:italic}
+.hero .desc{font-size:14.5px;color:rgba(255,255,255,.5);max-width:520px;line-height:1.8;font-weight:300;position:relative}
+.hero-stats{display:flex;gap:32px;margin-top:40px;position:relative;flex-wrap:wrap}
+.hstat .v{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold2);display:block;line-height:1}
+.hstat .l{font-size:9.5px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.15em;margin-top:4px}
+
+/* ── MODULE HEADER ──────────────────────────── */
+.mhdr{padding:48px 64px 36px;background:var(--cream);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.mhdr::before{
+  content:attr(data-n);position:absolute;right:40px;top:24px;
+  font-family:'Playfair Display',serif;font-size:110px;font-weight:700;
+  color:rgba(15,26,20,.04);line-height:1;user-select:none;pointer-events:none;
+}
+.mtag{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--gold2);font-size:9px;letter-spacing:.22em;text-transform:uppercase;padding:5px 12px;border-radius:3px;margin-bottom:18px;font-weight:500}
+.mhdr h2{font-family:'Playfair Display',serif;font-size:clamp(22px,2.6vw,36px);font-weight:700;color:var(--ink);line-height:1.25;max-width:600px;margin-bottom:14px}
+.mhdr .desc{font-size:14px;color:var(--ink3);line-height:1.78;max-width:580px;font-weight:300}
+.mmeta{display:flex;gap:20px;margin-top:20px;flex-wrap:wrap}
+.mp{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--sage)}
+.mp svg{width:12px;height:12px;flex-shrink:0}
+
+/* ── MODULE BODY ─────────────────────────────── */
+.mbody{padding:48px 64px}
+
+/* ── SECTION ─────────────────────────────────── */
+.sec{margin-bottom:48px}
+.sec h3{
+  font-family:'Playfair Display',serif;font-size:20px;font-weight:600;
+  color:var(--ink);margin-bottom:18px;padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.sec h3 .ic{
+  width:28px;height:28px;background:var(--ink);border-radius:5px;
+  display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;
+}
+.sec p{font-size:14px;line-height:1.88;color:var(--ink2);margin-bottom:14px;font-weight:400}
+.sec ul,.sec ol{list-style:none;padding:0;margin-bottom:18px}
+.sec ul li{font-size:13.5px;line-height:1.82;color:var(--ink2);padding:7px 0 7px 18px;border-bottom:1px solid var(--border2);position:relative;font-weight:400}
+.sec ul li::before{content:'–';position:absolute;left:0;color:var(--gold);font-weight:600}
+.sec ol{counter-reset:li}
+.sec ol li{font-size:13.5px;line-height:1.82;color:var(--ink2);padding:8px 0 8px 26px;border-bottom:1px solid var(--border2);position:relative}
+.sec ol li::before{content:counter(li);counter-increment:li;position:absolute;left:0;top:9px;width:18px;height:18px;background:var(--ink);color:var(--gold2);border-radius:3px;font-size:9.5px;font-weight:600;display:flex;align-items:center;justify-content:center}
+
+/* ── CARDS ────────────────────────────────────── */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:18px 0}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:20px;position:relative;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.card h4{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.card p{font-size:12.5px!important;line-height:1.72!important;color:var(--ink3)!important;margin-bottom:0!important;font-weight:300!important}
+
+/* ── CALLOUT ──────────────────────────────────── */
+.callout{
+  background:linear-gradient(135deg,rgba(201,148,42,.06),rgba(201,148,42,.02));
+  border:1px solid rgba(201,148,42,.25);border-left:3px solid var(--gold);
+  border-radius:0 var(--r) var(--r) 0;padding:20px 24px;margin:20px 0;
+}
+.callout .lbl{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.callout p{font-size:13.5px!important;line-height:1.78!important;color:var(--ink2)!important;font-style:italic;margin-bottom:0!important}
+
+/* ── HIGHLIGHT ────────────────────────────────── */
+.hl{background:rgba(107,143,113,.08);border-left:3px solid var(--sage);padding:14px 18px;border-radius:0 var(--r) var(--r) 0;margin:16px 0}
+.hl p{font-size:13px!important;color:var(--ink2)!important;margin-bottom:0!important;line-height:1.75!important}
+
+/* ── DATA TABLE ───────────────────────────────── */
+.tbl{width:100%;border-collapse:collapse;margin:20px 0;font-size:12.5px}
+.tbl thead{background:var(--ink)}
+.tbl th{color:rgba(255,255,255,.88);padding:10px 14px;text-align:left;font-weight:500;letter-spacing:.03em;font-size:11.5px}
+.tbl td{padding:9px 14px;border-bottom:1px solid var(--border2);color:var(--ink2);line-height:1.6;vertical-align:top}
+.tbl tr:nth-child(even) td{background:rgba(15,26,20,.02)}
+.tbl tr:hover td{background:rgba(201,148,42,.04)}
+
+/* ── PROTOCOL BOX ─────────────────────────────── */
+.pbox{background:var(--ink);border-radius:var(--r2);padding:28px;margin:20px 0}
+.pbox h4{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--gold2);margin-bottom:18px}
+.pstep{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.pstep:last-child{border-bottom:none}
+.psn{width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);font-size:9.5px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.psc strong{display:block;font-size:12.5px;color:rgba(255,255,255,.88);margin-bottom:3px;font-weight:500}
+.psc span{font-size:11.5px;color:rgba(255,255,255,.38);line-height:1.65;font-weight:300}
+
+/* ── COMPARE ──────────────────────────────────── */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.cc{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.cch{padding:12px 18px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.cc:first-child .cch{background:var(--ink);color:var(--gold2)}
+.cc:last-child .cch{background:rgba(139,58,46,.08);color:var(--red)}
+.cci{padding:9px 18px;font-size:12.5px;color:var(--ink2);border-bottom:1px solid var(--border2);display:flex;gap:7px;font-weight:300;line-height:1.6}
+.cci::before{content:'·';color:var(--sage);flex-shrink:0;margin-top:1px;font-weight:700}
+.cc:last-child .cci::before{color:var(--red2)}
+
+/* ── CASE STUDY ───────────────────────────────── */
+.cs{background:#fff;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin:22px 0;box-shadow:var(--shadow)}
+.csh{background:var(--red);padding:14px 24px;display:flex;align-items:center;gap:10px}
+.csh .badge{background:rgba(255,255,255,.18);color:#fff;font-size:9px;letter-spacing:.18em;text-transform:uppercase;padding:3px 9px;border-radius:2px;font-weight:500}
+.csh h4{font-family:'Playfair Display',serif;font-size:16px;color:#fff;font-weight:400}
+.csb{padding:24px}
+.csrow{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:16px}
+.css h5{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:8px}
+.css p{font-size:13px!important;line-height:1.75!important;color:var(--ink2)!important;font-weight:300!important;margin-bottom:0!important}
+
+/* ── DATA QUOTE ───────────────────────────────── */
+.dquote{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:24px 28px;margin:18px 0;position:relative}
+.dquote::before{content:'"';font-family:'Playfair Display',serif;font-size:72px;color:var(--gold3);position:absolute;top:-12px;left:16px;line-height:1}
+.dquote p{font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--ink);line-height:1.65;padding-top:18px;margin-bottom:6px!important}
+.dquote .attr{font-size:10.5px;color:var(--sage);letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+
+/* ── RESEARCH DATA ────────────────────────────── */
+.rdata{background:var(--cream);border:1px solid var(--border);border-radius:var(--r);padding:20px 24px;margin:18px 0}
+.rdata .rtag{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.rdata .rtag::before{content:'';display:block;width:16px;height:1px;background:var(--sage)}
+.rdata .stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:8px}
+.rdata .stat{text-align:center}
+.rdata .stat .n{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--ink);display:block;line-height:1}
+.rdata .stat .l{font-size:10.5px;color:var(--sage);margin-top:3px;line-height:1.3}
+.rdata p{font-size:13px;color:var(--ink2);line-height:1.72;margin-bottom:0!important}
+
+/* ── TIMELINE ─────────────────────────────────── */
+.timeline{margin:18px 0}
+.tli{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border2)}
+.tli:last-child{border-bottom:none}
+.tld{width:52px;height:28px;background:var(--ink);color:var(--gold2);border-radius:4px;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;letter-spacing:.02em}
+.tlc strong{display:block;font-size:13.5px;color:var(--ink);font-weight:600;margin-bottom:3px}
+.tlc p{font-size:12.5px;color:var(--ink3);line-height:1.7;margin-bottom:0!important}
+
+/* ── MONOSPACE DATA ───────────────────────────── */
+.mono{font-family:'JetBrains Mono',monospace;background:var(--ink);color:var(--gold2);padding:16px 20px;border-radius:var(--r);margin:14px 0;font-size:12px;line-height:1.8;overflow-x:auto}
+
+/* ── QUIZ ─────────────────────────────────────── */
+.qbox{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:28px;margin-top:40px;box-shadow:var(--shadow)}
+.qbox h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:6px;border-bottom:none!important;padding-bottom:0!important}
+.qi{font-size:12.5px;color:var(--sage);margin-bottom:24px}
+.qq{margin-bottom:24px}
+.qnum{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:8px}
+.qt{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:12px;line-height:1.6}
+.qo{display:flex;align-items:flex-start;gap:9px;padding:10px 14px;border:1px solid var(--border);border-radius:5px;margin-bottom:7px;cursor:pointer;transition:all .18s;font-size:13px;color:var(--ink2);line-height:1.5}
+.qo:hover{border-color:var(--sage);background:rgba(107,143,113,.04)}
+.qo input{flex-shrink:0;margin-top:2px;accent-color:var(--ink)}
+.qr{display:none;margin-top:12px;padding:12px 16px;border-radius:5px;font-size:12.5px;font-weight:500;line-height:1.5}
+.qr.ok{background:rgba(107,143,113,.1);color:#2d5a38;border:1px solid rgba(107,143,113,.2)}
+.qr.ng{background:rgba(139,58,46,.08);color:var(--red);border:1px solid rgba(139,58,46,.18)}
+.cbtn{background:var(--ink);color:#fff;border:none;padding:11px 26px;border-radius:5px;font-size:12.5px;font-weight:600;cursor:pointer;transition:background .2s;font-family:'Source Sans 3',sans-serif;letter-spacing:.04em;margin-top:8px}
+.cbtn:hover{background:var(--ink2)}
+
+/* ── NAV FOOTER ───────────────────────────────── */
+.mnav{display:flex;justify-content:space-between;align-items:center;padding:24px 64px;border-top:1px solid var(--border);background:var(--cream)}
+.nbtn{display:flex;align-items:center;gap:7px;padding:10px 20px;border:1px solid var(--border);background:#fff;border-radius:5px;font-size:12.5px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .18s;font-family:'Source Sans 3',sans-serif}
+.nbtn:hover{border-color:var(--ink);color:var(--ink)}
+.nbtn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nbtn.pri:hover{background:var(--ink2)}
+.nbtn:disabled{opacity:.3;cursor:default;pointer-events:none}
+
+/* ── DASHBOARD ────────────────────────────────── */
+.dash{padding:56px 64px}
+.dash-t{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.dash-s{font-size:14px;color:var(--ink3);margin-bottom:40px;font-weight:300}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mc{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:24px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.mc:hover{box-shadow:var(--shadow2);transform:translateY(-3px);border-color:var(--sage2)}
+.mc .num{font-family:'Playfair Display',serif;font-size:44px;font-weight:700;color:rgba(15,26,20,.06);line-height:1;margin-bottom:12px}
+.mc h3{font-family:'Playfair Display',serif;font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:8px}
+.mc p{font-size:11.5px;color:var(--ink3);line-height:1.7;font-weight:300}
+.mc .cm{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.mc .to{font-size:10px;color:var(--sage);font-weight:500}
+.mc .arr{width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;transition:transform .2s}
+.mc:hover .arr{transform:translateX(3px)}
+.mc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+
+/* ── HAM ──────────────────────────────────────── */
+.ham{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--ink);border:none;border-radius:6px;width:38px;height:38px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ham span{display:block;width:16px;height:1.5px;background:#fff;border-radius:1px;transition:all .3s}
+.ovl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90}
+
+/* ── CERT ─────────────────────────────────────── */
+.cert-wrap{background:linear-gradient(135deg,var(--ink),#1d3525);border-radius:var(--r2);padding:44px;text-align:center;margin-top:48px}
+.cert-wrap .ey{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px}
+.cert-wrap h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:400;color:#fff;margin-bottom:10px}
+.cert-wrap p{font-size:13.5px;color:rgba(255,255,255,.5);max-width:460px;margin:0 auto 28px;line-height:1.75;font-weight:300}
+.cert-btn{background:var(--gold);color:var(--ink);border:none;padding:12px 32px;border-radius:5px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Source Sans 3',sans-serif;letter-spacing:.04em;transition:background .2s}
+.cert-btn:hover{background:var(--gold2)}
+
+/* ── RESPONSIVE ───────────────────────────────── */
+@media(max-width:920px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .ham{display:flex}
+  .ovl.show{display:block}
+  .hero,.mbody,.dash{padding:48px 22px 36px}
+  .mhdr{padding:36px 22px 28px}
+  .mnav{padding:20px 22px}
+  .mgrid,.cmp,.csrow{grid-template-columns:1fr}
+  .cgrid{grid-template-columns:1fr}
+  .mhdr::before{display:none}
+  .hero-stats{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<button class="ham" onclick="toggleSB()" aria-label="Menu">
+  <span></span><span></span><span></span>
+</button>
+<div class="ovl" id="ovl" onclick="toggleSB()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-brand">
+    <div class="eyebrow">Formação Médica · Hilgers 2004</div>
+    <h1>NaProTecnologia</h1>
+    <div class="sub">Dra. Vanessa Wendling</div>
+  </div>
+  <div class="sb-prog">
+    <div class="row"><span>Progresso do curso</span><span id="pp">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+  </div>
+  <nav class="sb-nav">
+    <a class="ni active" onclick="go('home')" href="#"><div class="nn">⌂</div><div class="nt"><strong>Início</strong><span>Visão geral</span></div></a>
+    <a class="ni" onclick="go(1)" href="#" id="n1"><div class="nn">1</div><div class="nt"><strong>Humanae Vitae e Filosofia</strong><span>Fundamentos da NPT</span></div></a>
+    <a class="ni" onclick="go(2)" href="#" id="n2"><div class="nn">2</div><div class="nt"><strong>Sistema Creighton (CrMS)</strong><span>Biomarcadores e charting</span></div></a>
+    <a class="ni" onclick="go(3)" href="#" id="n3"><div class="nn">3</div><div class="nt"><strong>Endocrinologia Reprodutiva</strong><span>Hormônios e ovulação</span></div></a>
+    <a class="ni" onclick="go(4)" href="#" id="n4"><div class="nn">4</div><div class="nt"><strong>Patologias Sistêmicas</strong><span>Tireoide, osso, câncer</span></div></a>
+    <a class="ni" onclick="go(5)" href="#" id="n5"><div class="nn">5</div><div class="nt"><strong>Terapêutica Hormonal</strong><span>Isomoleculares e protocolos</span></div></a>
+    <a class="ni" onclick="go(6)" href="#" id="n6"><div class="nn">6</div><div class="nt"><strong>Infertilidade e RSA</strong><span>Diagnóstico e tratamento</span></div></a>
+    <a class="ni" onclick="go(7)" href="#" id="n7"><div class="nn">7</div><div class="nt"><strong>NPT Perinatal</strong><span>Gestação e feto</span></div></a>
+    <a class="ni" onclick="go(8)" href="#" id="n8"><div class="nn">8</div><div class="nt"><strong>Cirurgia NaPro</strong><span>PEARS e adhesion-free</span></div></a>
+    <a class="ni" onclick="go(9)" href="#" id="n9"><div class="nn">9</div><div class="nt"><strong>Implementação e Futuro</strong><span>Prática integrada</span></div></a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- HOME ──────────────────────────────────────────────────────────────────── -->
+<div class="mod active" id="mod-home">
+  <div class="hero">
+    <div class="ey">The Medical &amp; Surgical Practice of NaProTECHNOLOGY · Thomas W. Hilgers, M.D. · Pope Paul VI Institute Press · Omaha, Nebraska · 2004</div>
+    <h2>Formação Completa em <em>NaProTecnologia</em></h2>
+    <p class="desc">Da Humanae Vitae à cirurgia pélvica avançada — 9 módulos baseados integralmente no livro-texto de referência mundial. Conteúdo fiel ao texto original com dados de pesquisa do Instituto Pope Paul VI.</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="v">9</span><span class="l">Módulos</span></div>
+      <div class="hstat"><span class="v">90</span><span class="l">Capítulos</span></div>
+      <div class="hstat"><span class="v">20+</span><span class="l">Casos Clínicos</span></div>
+      <div class="hstat"><span class="v">30+</span><span class="l">Tabelas de Dados</span></div>
+      <div class="hstat"><span class="v">9</span><span class="l">Quizzes</span></div>
+    </div>
+  </div>
+  <div class="dash">
+    <div class="dash-t">Módulos do Curso</div>
+    <div class="dash-s">Selecione um módulo para iniciar ou retomar o estudo.</div>
+    <div class="mgrid">
+      <div class="mc" onclick="go(1)"><div class="num">01</div><h3>Humanae Vitae e a Filosofia NPT</h3><p>História do Instituto Pope Paul VI, desafios da encíclica, paradigma cooperativo vs. supressivo, o Novo Humanismo e o que a NPT não é.</p><div class="cm"><span class="to">6 seções · Quiz</span><div class="arr">→</div></div></div>
+      <div class="mc" onclick="go(2)"><div class="num">02</div><h3>Sistema Modelo Creighton</h3><p>Tipos de muco de Odeblad, VDRS completo, MCS com dados de pesquisa, Dia Ápice, padrões complexos, ESP, charting e case management.</p><div class="cm"><span class="to">7 seções · Quiz</span><div class="arr">→</div></div></div>
+      <div class="mc" onclick="go(3)"><div class="num">03</div><h3>Endocrinologia Reprodutiva</h3><p>Protocolo de 5 valores com dados reais (N=620 ciclos), classificação sonográfica completa LUF/IFS/PF, defeitos lúteos I–V, diferenças laboratoriais.</p><div class="cm"><span class="to">5 seções · Quiz</span><div class="arr">→</div></div></div>
+      <div class="mc" onclick="go(4)"><div class="num">04</div><h3>Patologias da Saúde Feminina</h3><p>Tireoide (SRT3, Hashimoto), osteoporose (dados epidemiológicos), detecção precoce de câncer, sangramento anormal e cistos ovarianos.</p><div class="cm"><span class="to">5 seções · Quiz</span><div class="arr">→</div></div></div>
+      <div class="mc" onclick="go(5)"><div class="num">05</div><h3>Terapêutica Hormonal Cooperativa</h3><p>Bioquímica dos isomoleculares, formas farmacêuticas, CPRT/CERT, eixo HPG, TPM com protocolo de 4 etapas, PPD com dados de fase I e II.</p><div class="cm"><span class="to">6 seções · Quiz</span><div class="arr">→</div></div></div>
+      <div class="mc" onclick="go(6)"><div class="num">06</div><h3>Infertilidade e Aborto Recorrente</h3><p>Protocolo escalonado completo, endometriose e receptores de LH, SOP e beta-endorfinas, estimulação folicular de baixa dose, normogramas RSA.</p><div class="cm"><span class="to">7 seções · Quiz</span><div class="arr">→</div></div></div>
+      <div class="mc" onclick="go(7)"><div class="num">07</div><h3>NaProTecnologia Perinatal</h3><p>Datação pelo ETC (dados N=193 ciclos), suporte gestacional por Zonas 1–4, prevenção de prematuridade, ultrassom 3D e Perinatal Hospice.</p><div class="cm"><span class="to">6 seções · Quiz</span><div class="arr">→</div></div></div>
+      <div class="mc" onclick="go(8)"><div class="num">08</div><h3>Cirurgia Pélvica NaPro</h3><p>Laparoscopia near-contact, 6 técnicas anti-aderência, PEARS completo (peritoneal, intestinal, tubária, miomectomia, SOP, ectópica), dor pélvica.</p><div class="cm"><span class="to">7 seções · Quiz</span><div class="arr">→</div></div></div>
+      <div class="mc" onclick="go(9)"><div class="num">09</div><h3>Implementação e Futuro</h3><p>Infraestrutura profissional, farmácia de manipulação (Dra. Reed-Kane), resumo de protocolos, custo-efetividade e visão de futuro tecnológico.</p><div class="cm"><span class="to">6 seções · Certificado</span><div class="arr">→</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODULE 1 ──────────────────────────────────────────────────────────────── -->
+<div class="mod" id="mod-1">
+  <div class="mhdr" data-n="01">
+    <div class="mtag">Módulo 01 · Filosofia e Ética</div>
+    <h2>O Novo Humanismo e a Filosofia da NaProTecnologia</h2>
+    <p class="desc">Compreender as raízes históricas da NPT desde a Humanae Vitae, a filosofia cooperativa versus supressiva, e o que distingue a NaProTecnologia de todas as abordagens convencional de saúde reprodutiva.</p>
+    <div class="mmeta">
+      <div class="mp"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/></svg>6 seções</div>
+      <div class="mp"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/></svg>2 casos clínicos</div>
+      <div class="mp"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/></svg>Quiz avaliativo</div>
+    </div>
+  </div>
+  <div class="mbody">
+
+    <div class="sec">
+      <h3><span class="ic">📜</span>1.1 O Nascimento da NPT — Da Humanae Vitae ao Instituto Pope Paul VI</h3>
+      <p>Em 25 de julho de 1968, o Papa Paulo VI publicou a encíclica <em>Humanae Vitae</em>, reafirmando a inseparabilidade dos significados unitivo e procriativo do ato conjugal e condenando a contracepção artificial. Para a maioria dos médicos, foi um documento controverso a ser ignorado. Para Thomas W. Hilgers, estudante do último ano de medicina na Universidade de Minnesota, foi um chamado pessoal e científico.</p>
+      <p>Hilgers identificou dois desafios explícitos na encíclica endereçados à comunidade médica: desenvolver uma regulação natural da fertilidade com base científica sólida, e exercer a medicina à luz dos valores que respeitam a dignidade humana integral. Em dezembro de 1968 — apenas 5 meses após a publicação — ele iniciava seu primeiro projeto de pesquisa sobre os métodos naturais de planejamento familiar.</p>
+      <div class="dquote">
+        <p>"É particularmente desejável que a ciência médica consiga proporcionar uma base suficientemente segura para a regulação dos nascimentos, fundada na observância dos ritmos naturais."</p>
+        <div class="attr">Papa Paulo VI — Humanae Vitae, n.24, 1968</div>
+      </div>
+      <div class="timeline">
+        <div class="tli"><div class="tld">1968</div><div class="tlc"><strong>Humanae Vitae e o Chamado à Ciência</strong><p>Hilgers, estudante do 4º ano de medicina, lê a encíclica e inicia pesquisa sobre regulação natural da fertilidade em dezembro — 5 meses após a publicação.</p></div></div>
+        <div class="tli"><div class="tld">1972</div><div class="tlc"><strong>Encontro com Dr. John Billings</strong><p>Como professor assistente em St. Louis, Hilgers conhece o neurologista australiano que desenvolveu o Método de Ovulação Billings e inicia colaboração científica.</p></div></div>
+        <div class="tli"><div class="tld">1976</div><div class="tlc"><strong>Investigação Independente e Padronização</strong><p>Hilgers lidera estudo independente do Método Billings em St. Louis University, resultando no desenvolvimento do VDRS e do Sistema Modelo Creighton (CrMS).</p></div></div>
+        <div class="tli"><div class="tld">1980</div><div class="tlc"><strong>Introdução Formal do CrMS</strong><p>Em julho, na conferência "Education Phase III" em Omaha, Hilgers apresenta formalmente o CrMS com sua rede integrada de educação e serviços.</p></div></div>
+        <div class="tli"><div class="tld">1982</div><div class="tlc"><strong>Fundação da AAFCP</strong><p>A American Academy of FertilityCare Professionals é incorporada — primeiro e único organismo profissional de acreditação em NFP do mundo.</p></div></div>
+        <div class="tli"><div class="tld">1985</div><div class="tlc"><strong>Instituto Pope Paul VI</strong><p>Abertura em Omaha, Nebraska — centro mundial de pesquisa, formação e cuidado clínico em NaProTecnologia. Co-fundado com Susan Hilgers.</p></div></div>
+        <div class="tli"><div class="tld">1994</div><div class="tlc"><strong>Nomeação Pontifícia</strong><p>Hilgers e sua esposa Susan são nomeados por João Paulo II ao Conselho Pontifício para a Família por 5 anos. Hilgers é também membro ativo da Academia Pontifícia para a Vida.</p></div></div>
+        <div class="tli"><div class="tld">2004</div><div class="tlc"><strong>Publicação do Livro-Texto</strong><p>"The Medical &amp; Surgical Practice of NaProTECHNOLOGY" — obra de referência com mais de 1.200 páginas, 90 capítulos, consolidando 36 anos de pesquisa contínua.</p></div></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="ic">📊</span>1.2 Tendências Perturbadoras na Saúde de Mulheres e Famílias — Capítulo 1</h3>
+      <p>O Capítulo 1 abre com uma análise sociológica extensa das tendências que motivaram o desenvolvimento da NPT. Hilgers documenta dados epidemiológicos alarmantes que contextualizam por que uma nova abordagem à saúde reprodutiva era — e continua sendo — urgentemente necessária.</p>
+      <div class="cgrid">
+        <div class="card"><h4>Taxa de Divórcio</h4><p>Crescimento exponencial a partir dos anos 1960, correlacionado com a generalização dos contraceptivos artificiais. A dissociação entre sexualidade e procriação impacta a psicologia do vínculo conjugal de formas documentáveis.</p></div>
+        <div class="card"><h4>Infertilidade Crescente</h4><p>Aumento das taxas de infertilidade, parcialmente atribuído ao adiamento da maternidade, sequelas de DSTs (clamídia → DIP → obstrução tubária) e a síndrome do "desgaste reproductivo" por múltiplas tentativas de FIV.</p></div>
+        <div class="card"><h4>Gestações Múltiplas Iatrogênicas</h4><p>Crescimento de gestações gemelares e de ordem superior como consequência da estimulação ovariana hiperfisiológica em ciclos de FIV — com prematuridade, morbimortalidade neonatal e custos de UTI documentados.</p></div>
+        <div class="card"><h4>Prematuridade e Baixo Peso</h4><p>O nascimento prematuro tornou-se epidemia nos países desenvolvidos. Hilgers documenta correlações entre déficits hormonais identificáveis pelo CrMS e risco aumentado de prematuridade — abrindo janela preventiva.</p></div>
+        <div class="card"><h4>DSTs em Ascensão</h4><p>A liberalização sexual sem correspondente responsabilização levou ao aumento das infecções sexualmente transmissíveis, com impacto direto e mensurável sobre a fertilidade feminina e masculina.</p></div>
+        <div class="card"><h4>Depressão e Saúde Mental</h4><p>Correlação documentada entre distúrbios do ciclo reprodutivo (TPM, PMDD, PPD) e desfechos de saúde mental — condições com fisiopatologia hormonal tratável que a medicina convencional frequentemente gerencia com psicofármacos sem investigar a causa.</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="ic">⚖️</span>1.3 Paradigma Cooperativo vs. Abordagens Supressivas — Capítulo 2</h3>
+      <p>O Capítulo 2 — "The Union of Procreative Education and Medical Technology" — apresenta a estrutura conceitual central de toda a NPT. Hilgers articula 8 pares de opostos que distinguem a abordagem cooperativa da supressiva.</p>
+      <div class="cmp">
+        <div class="cc">
+          <div class="cch">NaProTecnologia — Cooperativa</div>
+          <div class="cci">Aborda a mulher como ser inteiro — biológico, psicológico, espiritual</div>
+          <div class="cci">Dados <strong>prospectivos</strong> coletados diariamente pela própria mulher</div>
+          <div class="cci">Investiga e <strong>trata as causas</strong> subjacentes dos problemas reprodutivos</div>
+          <div class="cci"><strong>Intercurso seletivo</strong> — baseado em conhecimento educado da fertilidade</div>
+          <div class="cci">Sexualidade <strong>cerebrocêntrica</strong> — integra razão, vontade e significado</div>
+          <div class="cci">Liberdade sexual como <strong>responsabilidade</strong> procriativa consciente</div>
+          <div class="cci">Coopera com o sistema reprodutivo — o <strong>preserva e respeita</strong></div>
+          <div class="cci">Alcança E evita gestações com o <strong>mesmo sistema</strong> educativo</div>
+        </div>
+        <div class="cc">
+          <div class="cch">Medicina Convencional — Supressiva</div>
+          <div class="cci">Fragmenta a mulher em sistemas orgânicos isolados tratados separadamente</div>
+          <div class="cci">Dados <strong>retrospectivos</strong> — consultas esporádicas, exames pontuais</div>
+          <div class="cci">Suprime sintomas sem investigar causas — a metáfora do <strong>"Band-Aid"</strong></div>
+          <div class="cci"><strong>Intercurso espontâneo</strong> — sem consciência da janela fértil real</div>
+          <div class="cci">Sexualidade <strong>genitocêntrica</strong> — reduz a dimensão física isolada</div>
+          <div class="cci">Liberdade sexual como <strong>licença</strong> — desvinculada de responsabilidade</div>
+          <div class="cci">Suprime ou <strong>substitui</strong> o sistema reprodutivo (pílula, FIV)</div>
+          <div class="cci">FIV como solução universal sem <strong>diagnóstico etiológico</strong> prévio</div>
+        </div>
+      </div>
+      <div class="callout">
+        <div class="lbl">A Metáfora Central de Hilgers</div>
+        <p>"A medicina convencional aplica curativos ('Band-Aids') sobre doenças reprodutivas — a anticoncepção hormonal para endometriose cobre os sintomas sem tratar a doença. Quando a mulher deseja engravidar e interrompe a pílula, toda a endometriose está lá — frequentemente em estágio mais avançado do que estava antes."</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="ic">🌍</span>1.4 O Novo Humanismo — Dimensões Filosóficas e Éticas — Capítulo 3</h3>
+      <p>O Capítulo 3 — "NaProTECHNOLOGY and the New Humanism" — foi escrito pela Dra. Renée Mirkes, OSF, PhD, diretora do Centro NaProEthics do Instituto Pope Paul VI. Apresenta cinco dimensões do Novo Humanismo que fundamentam a NPT como visão coerente de mundo.</p>
+      <div class="cgrid">
+        <div class="card"><h4>A Visão do Pioneiro</h4><p>Hilgers como cientista com virtudes pessoais específicas: honestidade intelectual, perseverança diante da resistência institucional, e a capacidade de enxergar o que outros não viam — o potencial diagnóstico do ciclo feminino.</p></div>
+        <div class="card"><h4>A Visão da Ciência</h4><p>A NPT como ciência genuína: hipóteses testáveis, metodologia rigorosa, publicações em periódicos indexados. O Instituto Pope Paul VI acumula mais de 80 publicações científicas desde os anos 1970.</p></div>
+        <div class="card"><h4>A Visão da Ética</h4><p>Distinção entre meios lícitos e ilícitos na medicina reprodutiva, baseada no respeito à dignidade da pessoa humana e ao significado integral do ato conjugal — sem sacrificar eficácia por princípio nem princípio por eficácia.</p></div>
+        <div class="card"><h4>A Visão da Fé</h4><p>A fertilidade como dom a ser compreendido e respeitado — não problema a ser suprimido. Integração de fé e razão na prática médica, numa visão que recusa tanto o fundamentalismo acientífico quanto o cientificismo amoral.</p></div>
+        <div class="card"><h4>O Respaldo Magisterial</h4><p>Humanae Vitae (1968), Familiaris Consortio (1981), Donum Vitae (1987), Evangelium Vitae (1995) e Fides et Ratio (1998) como horizonte ético coerente — não restrição arbitrária, mas visão integral da pessoa.</p></div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="ic">🏛️</span>1.5 Estrutura Profissional e Certificações — Capítulo 18</h3>
+      <p>O Capítulo 18 — "Professional and Academic Infrastructure of the CrMS" — apresenta o sistema institucional que garante a qualidade e padronização da NPT mundialmente. Este é um diferencial crítico: a NPT não é um conjunto informal de práticas, mas um sistema profissionalmente acreditado com certificações rigorosas.</p>
+      <table class="tbl">
+        <thead><tr><th>Organização</th><th>Sigla</th><th>Função Principal</th><th>Certificações Emitidas</th></tr></thead>
+        <tbody>
+          <tr><td>American Academy of FertilityCare Professionals</td><td>AAFCP</td><td>Acreditação e certificação de FCPs em todos os níveis</td><td>FCP, CFCP (Certified), FCP-E (Educator), FCP-S (Supervisor)</td></tr>
+          <tr><td>Pope Paul VI Institute for Human Reproduction</td><td>PPVI</td><td>Pesquisa científica, desenvolvimento da NPT e formação de médicos</td><td>CNFPMC (Certified NaProTECHNOLOGY Medical Consultant)</td></tr>
+          <tr><td>FertilityCare Centers of America</td><td>FCCA</td><td>Rede de centros clínicos certificados — padrão de qualidade nos EUA</td><td>Centros acreditados com FCP + médico NPT associado</td></tr>
+          <tr><td>FertilityCare Centers International</td><td>FCCI</td><td>Expansão internacional — Europa, América Latina, África, Ásia</td><td>Padrões equivalentes adaptados ao contexto local</td></tr>
+        </tbody>
+      </table>
+      <p>O processo de formação do FCP segue três estágios rigorosos ao longo de 13 meses: <strong>Awareness</strong> (exposição inicial e conscientização do sistema), <strong>Acquisition</strong> (aprendizado técnico das habilidades de observação e ensino) e <strong>Internalization</strong> (integração dos valores NPT à identidade profissional). Esta progressão em três níveis garante que o FCP não apenas ensine técnicas, mas transmita a visão de mundo coerente com o Novo Humanismo.</p>
+    </div>
+
+    <div class="sec">
+      <h3><span class="ic">❓</span>1.6 O Que a NaProTecnologia Não É — Capítulo 2</h3>
+      <p>Hilgers dedica um subcapítulo inteiro ao tema — "What NaProTECHNOLOGY is Not" — porque os equívocos sobre a NPT são tão prevalentes quanto prejudiciais à sua adoção clínica.</p>
+      <ul>
+        <li><strong>Não é</strong> um método de contracepção "natural" limitado a casais com convicções religiosas — é uma tecnologia médica diagnóstica e terapêutica completa, aplicável a qualquer paciente</li>
+        <li><strong>Não é</strong> apenas planejamento familiar — abrange TPM, endometriose, osteoporose, câncer ginecológico, saúde tireoidiana, prematuridade, depressão pós-parto e muito mais</li>
+        <li><strong>Não é</strong> inferior à FIV em desfechos — em causas tratáveis identificadas, as taxas de gestação NPT são equivalentes ou superiores às da FIV, a fração do custo</li>
+        <li><strong>Não é</strong> uma rejeição da medicina moderna — é uma integração das melhores ferramentas diagnósticas disponíveis (ultrassom, hormônios, laparoscopia) com uma filosofia cooperativa</li>
+        <li><strong>Não é</strong> experimental — baseia-se em mais de 50 anos de pesquisa contínua com publicações em periódicos indexados e dados de mais de 17.000 casais</li>
+        <li><strong>Não é</strong> rígida ou dogmática — o protocolo escalonado NPT é empiricamente ajustado à paciente individual, não aplicado uniformemente</li>
+      </ul>
+      <div class="rdata">
+        <div class="rtag">Dado de Pesquisa — Instituto Pope Paul VI, 2004</div>
+        <div class="stats">
+          <div class="stat"><span class="n">17.130</span><span class="l">Casal-meses de uso<br>no estudo de efetividade</span></div>
+          <div class="stat"><span class="n">1.876</span><span class="l">Casais participantes<br>no estudo CrMS</span></div>
+          <div class="stat"><span class="n">21%</span><span class="l">Taxa de "achievers" — casais<br>que iniciaram para evitar e<br>conseguiram gestação ao mudar</span></div>
+          <div class="stat"><span class="n">36+</span><span class="l">Anos de pesquisa<br>contínua documentada</span></div>
+        </div>
+      </div>
+    </div>
+
+
+  <div class="sec"><h3><span class="ic">📊</span>1.7 O Que a Pesquisa do PPVI Demonstra — Capítulo 51</h3>
+  <p>O Capítulo 51 consolida resultados de décadas de pesquisa. Hilgers apresenta comparativos diretos NPT vs. FIV em grupos equivalentes de causa de infertilidade, desafiando a narrativa de que a FIV é sempre superior.</p>
+  <div class="pbox"><h4>Comparativo NPT vs. FIV — Principais Causas (Cap. 51)</h4>
+    <div class="pstep"><div class="psn">SOP</div><div class="psc"><strong>SOP com anovulação</strong><span>NPT (clomifeno + HCG + suporte lúteo): taxa de gestação acumulada em 6 ciclos de 40–65%. Gestação múltipla abaixo de 2%. FIV em SOP: alta taxa de SHO e gestações múltiplas — risco significativamente maior.</span></div></div>
+    <div class="pstep"><div class="psn">Endo</div><div class="psc"><strong>Endometriose graus I–III</strong><span>NPT (PEARS + suporte lúteo): taxa de gestação pós-cirurgia de 40–60% em 12 meses. FIV contorna a endometriose sem tratá-la — doença persiste e piora para gestações futuras da paciente.</span></div></div>
+    <div class="pstep"><div class="psn">DL</div><div class="psc"><strong>Defeito Lúteo Isolado</strong><span>NPT (CPRT com progesterona P+3): normalização hormonal em 85–90% dos casos. FIV frequentemente falha por defeito lúteo não corrigido — causas tratáveis que FIV não investiga nem trata.</span></div></div>
+    <div class="pstep"><div class="psn">FIV</div><div class="psc"><strong>FIV Falhada (2+ ciclos) — Dr. Phil Boyle, Cap. 50</strong><span>40% de taxa de gestação com NPT em casais que falharam em média 2,3 ciclos de FIV. Causas tratáveis não diagnosticadas pelos centros de FIV identificadas em 80% dos casos.</span></div></div>
+  </div>
+  <div class="rdata"><div class="rtag">Dados-Chave — Cap. 51 (PPVI, 2004)</div>
+    <div class="stats">
+      <div class="stat"><span class="n">40–80%</span><span class="l">Taxa de gestação NPT em<br>infertilidade com causa tratável<br>após falha de FIV</span></div>
+      <div class="stat"><span class="n">&lt; 2%</span><span class="l">Taxa de gestação múltipla<br>com estimulação NPT<br>de baixa dose</span></div>
+      <div class="stat"><span class="n">80%</span><span class="l">Casais com FIV falhada onde<br>NPT identificou causa<br>tratável não diagnosticada</span></div>
+    </div>
+  </div>
+  </div>
+
+    <div class="cs">
+      <div class="csh"><div class="badge">Caso Clínico 1.1</div><h4>Endometriose diagnosticada como "cólica normal" por 7 anos — resolução NPT</h4></div>
+      <div class="csb">
+        <div class="csrow">
+          <div class="css"><h5>Apresentação</h5><p>Mulher de 29 anos, 2 anos de tentativa de gestação sem sucesso. Dismenorreia intensa desde a menarca, tratada com anticoncepcionais orais por 7 anos ("para regularizar"). Ao suspender a pílula para engravidar: ciclos irregulares, dor pélvica severa. Dois ginecologistas indicaram FIV como "única opção".</p></div>
+          <div class="css"><h5>Análise do Gráfico CrMS</h5><p>MCS médio de 2,8 pontos em 5 ciclos. Tail-end brown bleeding (TEB) por 4–5 dias antes de cada menstruação. Ausência de sensação lubrificativa clara. Ciclos de 34–40 dias. Padrão sugestivo de endometriose ativa + defeito lúteo.</p></div>
+        </div>
+        <div class="csrow">
+          <div class="css"><h5>Investigação NPT</h5><p>Perfil de 5 valores pós-Ápice: Σ P = 22 ng/mL (defeito Tipo III). Ultrassonografia seriada: LUF em 2/3 ciclos. Laparoscopia near-contact: endometriose grau III com implantes uterossacrais, retroperitônio e ovário direito — invisíveis à laparoscopia convencional prévia.</p></div>
+          <div class="css"><h5>Tratamento e Desfecho</h5><p>Cirurgia PEARS adhesion-free com excisão completa. Gore-Tex + Interceed. Suporte lúteo com progesterona isomolecular P+3. MCS sobe de 2,8 para 8,1 após 3 ciclos. Gestação natural no 4º ciclo pós-cirurgia. Nenhum ciclo de FIV necessário.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qbox">
+      <h3>Avaliação — Módulo 1</h3>
+      <p class="qi">Questões baseadas no texto original de Hilgers — Capítulos 1, 2, 3 e 18.</p>
+      <div class="qq"><div class="qnum">Questão 01</div><div class="qt">Em que ano e contexto o Dr. Hilgers iniciou sua primeira pesquisa sobre regulação natural da fertilidade?</div>
+        <label class="qo"><input type="radio" name="q1a" value="a"> Em 1972, após conhecer o Dr. Billings em St. Louis</label>
+        <label class="qo"><input type="radio" name="q1a" value="b"> Em dezembro de 1968, como estudante do último ano de medicina, motivado pelos desafios da Humanae Vitae publicada naquele ano</label>
+        <label class="qo"><input type="radio" name="q1a" value="c"> Em 1985, ao fundar o Instituto Pope Paul VI em Omaha</label>
+        <label class="qo"><input type="radio" name="q1a" value="d"> Em 1980, ao apresentar formalmente o CrMS na conferência em Omaha</label>
+        <div class="qr" id="r1a"></div>
+      </div>
+      <div class="qq"><div class="qnum">Questão 02</div><div class="qt">Qual dos pares de opostos, apresentados no Capítulo 2, melhor descreve a distinção entre a NPT e a medicina reprodutiva convencional?</div>
+        <label class="qo"><input type="radio" name="q1b" value="a"> Medicina alternativa vs. medicina científica</label>
+        <label class="qo"><input type="radio" name="q1b" value="b"> Abordagem cooperativa (investiga e trata causas com dados prospectivos) vs. abordagem supressiva (cobre sintomas com dados retrospectivos e Band-Aids)</label>
+        <label class="qo"><input type="radio" name="q1b" value="c"> Método natural barato vs. método tecnológico caro</label>
+        <label class="qo"><input type="radio" name="q1b" value="d"> Medicina religiosa vs. medicina laica e científica</label>
+        <div class="qr" id="r1b"></div>
+      </div>
+      <div class="qq"><div class="qnum">Questão 03</div><div class="qt">Os três estágios de formação do FertilityCare Practitioner, em ordem progressiva, são:</div>
+        <label class="qo"><input type="radio" name="q1c" value="a"> Ensino → Supervisão → Direção</label>
+        <label class="qo"><input type="radio" name="q1c" value="b"> Teórico → Prático → Clínico</label>
+        <label class="qo"><input type="radio" name="q1c" value="c"> Awareness → Acquisition → Internalization</label>
+        <label class="qo"><input type="radio" name="q1c" value="d"> Iniciação → Formação → Especialização</label>
+        <div class="qr" id="r1c"></div>
+      </div>
+      <div class="qq"><div class="qnum">Questão 04</div><div class="qt">Qual afirmação sobre a NaProTecnologia é CORRETA conforme o Capítulo 2 ("What NaProTECHNOLOGY is Not")?</div>
+        <label class="qo"><input type="radio" name="q1d" value="a"> A NPT é indicada apenas para casais com convicções religiosas católicas</label>
+        <label class="qo"><input type="radio" name="q1d" value="b"> A NPT é uma tecnologia médica diagnóstica e terapêutica completa, aplicável a qualquer paciente independentemente de convicção religiosa, com mais de 50 anos de pesquisa contínua</label>
+        <label class="qo"><input type="radio" name="q1d" value="c"> A NPT é uma alternativa experimental ainda sem publicações científicas indexadas</label>
+        <label class="qo"><input type="radio" name="q1d" value="d"> A NPT é limitada ao planejamento familiar — não tem aplicação em outras condições ginecológicas</label>
+        <div class="qr" id="r1d"></div>
+      </div>
+      <button class="cbtn" onclick="chk(1,{q1a:'b',q1b:'b',q1c:'c',q1d:'b'})">Verificar Respostas</button>
+    </div>
+  </div>
+  <div class="mnav"><button class="nbtn" disabled>← Anterior</button><span style="font-size:11px;color:var(--sage)">Módulo 1 de 9</span><button class="nbtn pri" onclick="go(2)">Próximo Módulo →</button></div>
+</div>
+
+<!-- MODULE 2 ──────────────────────────────────────────────────────────────── -->
+<div class="mod" id="mod-2">
+  <div class="mhdr" data-n="02">
+    <div class="mtag">Módulo 02 · Biomarcadores e Diagnóstico</div>
+    <h2>O Sistema Modelo Creighton (CrMS) e o Diagnóstico Avançado</h2>
+    <p class="desc">Dominar o sistema científico padronizado de observação e registro dos biomarcadores da fertilidade feminina — da biologia do muco cervical ao diagnóstico prospectivo de patologias ginecológicas.</p>
+    <div class="mmeta">
+      <div class="mp"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/></svg>7 seções</div>
+      <div class="mp"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/></svg>2 casos clínicos</div>
+      <div class="mp"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/></svg>Quiz avaliativo</div>
+    </div>
+  </div>
+  <div class="mbody">
+
+    <div class="sec">
+      <h3><span class="ic">🔬</span>2.1 A Biologia do Muco Cervical — O Trabalho do Prof. Erik Odeblad</h3>
+      <p>O muco cervical é um sistema biológico altamente complexo — não uma simples secreção. O Prof. Erik Odeblad, pesquisador sueco da Universidade de Umeå, publicou trabalhos seminais caracterizando os tipos de muco por sua composição molecular, microestrutura e função fisiológica. Sua taxonomia é a base científica de todo o CrMS.</p>
+      <table class="tbl">
+        <thead><tr><th>Tipo</th><th>Nome</th><th>Estrutura Microscópica</th><th>Função Fisiológica</th><th>Aparência Clínica CrMS</th></tr></thead>
+        <tbody>
+          <tr><td><strong>G</strong></td><td>Guard (Guarda)</td><td>Rede densa de fibras de glicoproteína — malha fechada</td><td>Barreira à penetração espermática. Proteção do útero fora da janela fértil</td><td>Pastoso, branco opaco, sensação seca ou suave</td></tr>
+          <tr><td><strong>L</strong></td><td>Loaf (Pão)</td><td>Estruturas cristalinas em "folhas" paralelas</td><td>Filtro seletivo — favorece espermatozoides morfologicamente normais</td><td>Cremoso, translúcido, sensação húmida</td></tr>
+          <tr><td><strong>S</strong></td><td>Swim (Nadar)</td><td>Canais altamente orientados em paralelo — estrutura em "corredor"</td><td>Via de rápida penetração espermática. Veloc. de progressão 10–100× superior ao tipo G</td><td>Transparente, elástico (&gt;1cm), sensação molhada</td></tr>
+          <tr><td><strong>P</strong></td><td>Peak (Ápice)</td><td>Microestrutura de muito alta permeabilidade — quase sem resistência</td><td>Facilita a fertilização. Produzido em pequena quantidade mas de alta importância</td><td>Transparente + sensação lubrificativa — Dia Ápice</td></tr>
+          <tr><td><strong>Z</strong></td><td>Zone (Zona)</td><td>Estrutura anômala, não fisiológica</td><td>Associado a patologia cervical — sem função reprodutiva positiva</td><td>Descarga contínua anormal — padrão ESP</td></tr>
+        </tbody>
+      </table>
+      <div class="hl"><p><strong>Implicação clínica crítica (Capítulo 41 de Hilgers):</strong> Mulheres com endometriose apresentam deficiência documentada de receptores de estrogênio no endocérvix — o que compromete a produção de muco tipo S e P, explicando por que 77% das pacientes com endometriose têm ciclos de muco limitados ou secos ao CrMS. Esta é a correlação mecanicista entre endometriose e MCS baixo.</p></div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="ic">📋</span>2.2 O VDRS — Sistema Padronizado de Registro — Capítulos 7 e 8</h3>
+      <p>O <strong>Vaginal Discharge Recording System (VDRS)</strong> é a linguagem universal do CrMS. Transforma observações qualitativas em dados objetivos e padronizados, interpretáveis por qualquer profissional NPT certificado em qualquer país. A padronização é a garantia de que os dados de pesquisa do Instituto Pope Paul VI são reproduzíveis e comparáveis.</p>
+      <p>A mulher realiza a observação em cada episódio de higiene íntima ao longo do dia, registrando quatro dimensões simultâneas:</p>
+      <table class="tbl">
+        <thead><tr><th>Código CrMS</th><th>Cor</th><th>Consistência</th><th>Sensação</th><th>Tipo Odeblad</th><th>Significado Clínico</th></tr></thead>
+        <tbody>
+          <tr><td><strong>10DL</strong></td><td>Transparente (C)</td><td>Elástica &gt;1cm (D)</td><td>Lubrificativa (L)</td><td>Tipo P</td><td>Máxima fertilidade — altamente sugestivo de Dia Ápice</td></tr>
+          <tr><td><strong>10D</strong></td><td>Transparente</td><td>Elástica &gt;1cm</td><td>Molhada</td><td>Tipo S</td><td>Alta fertilidade — próximo ao Ápice</td></tr>
+          <tr><td><strong>10CL</strong></td><td>Transparente</td><td>Elástica &lt;1cm</td><td>Lubrificativa</td><td>S+P</td><td>Alta fertilidade</td></tr>
+          <tr><td><strong>8CL</strong></td><td>Turvo/branco (C)</td><td>Cremosa (C)</td><td>Lubrificativa</td><td>L+S parcial</td><td>Fertilidade moderada-alta</td></tr>
+          <tr><td><strong>6C</strong></td><td>Turvo/opaco</td><td>Pastosa (C)</td><td>Húmida</td><td>L+G</td><td>Fertilidade baixa-moderada</td></tr>
+          <tr><td><strong>4</strong></td><td>Nenhuma observação</td><td>—</td><td>Seca</td><td>G</td><td>Infértil — fase folicular inicial ou pós-Ápice</td></tr>
+          <tr><td><strong>6/AD</strong></td><td>Marrom escuro</td><td>—</td><td>Seca</td><td>Anômalo</td><td>TEB — investigar endometriose, defeito lúteo, endometrite</td></tr>
+          <tr><td><strong>6/AK</strong></td><td>Preto</td><td>—</td><td>Seca</td><td>Anômalo</td><td>TEB grave — sangramento oxidado retido, alta sugestão de endometriose</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <div class="lbl">Tail-End Brown Bleeding (TEB) — Valor Diagnóstico</div>
+        <p>O sangramento marrom pré-menstrual (TEB) detectado pelo CrMS tem alto valor diagnóstico independente. Pesquisa do Instituto Pope Paul VI: em pacientes com infertilidade e TEB, a laparoscopia confirma endometriose em 60–80% dos casos — tornando o TEB um marcador prospectivo de altíssimo valor clínico, disponível a custo zero pelo simples monitoramento do ciclo.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="ic">📈</span>2.3 A Mucus Cycle Score (MCS) — Dados de Pesquisa Reais — Capítulos 13 e 14</h3>
+      <p>A <strong>Mucus Cycle Score (MCS)</strong> é o índice quantitativo central do CrMS. Transforma as observações qualitativas do muco em um número mensurável, comparável e clinicamente interpretável. Os dados abaixo são reais — extraídos diretamente das pesquisas do Instituto Pope Paul VI documentadas no livro de Hilgers.</p>
+      <div class="rdata">
+        <div class="rtag">Dados de Pesquisa — Instituto Pope Paul VI, 2004</div>
+        <div class="stats">
+          <div class="stat"><span class="n">10,35</span><span class="l">MCS médio em mulheres<br>de fertilidade normal</span></div>
+          <div class="stat"><span class="n">3,1</span><span class="l">MCS médio em mulheres<br>com aborto espontâneo prévio</span></div>
+          <div class="stat"><span class="n">p=.0028</span><span class="l">Significância estatística<br>da diferença (chi-square)</span></div>
+        </div>
+        <p style="margin-top:14px;font-size:13px;color:var(--ink2);line-height:1.72">A diferença de MCS entre mulheres de fertilidade normal (10,35) e mulheres com história de aborto espontâneo (≈ 3,1) é estatisticamente altamente significativa — demonstrando que o MCS não é apenas um marcador de qualidade do muco, mas um preditor de desfecho reprodutivo. Este dado transforma o charting em ferramenta de estratificação de risco.</p>
+      </div>
+      <table class="tbl">
+        <thead><tr><th>MCS</th><th>Classificação</th><th>Correlação Clínica Documentada</th><th>Conduta NPT Recomendada</th></tr></thead>
+        <tbody>
+          <tr><td>≥ 10,0</td><td><strong>Excelente</strong></td><td>Boa estrogenização cervical, alta receptividade espermática — MCS de controles normais no PPVI</td><td>Monitoramento de rotina; nenhuma intervenção indicada</td></tr>
+          <tr><td>8,0–9,9</td><td><strong>Bom</strong></td><td>Função satisfatória — possível disfunção leve sem repercussão clínica manifesta</td><td>Avaliar outros fatores se infertilidade presente</td></tr>
+          <tr><td>6,0–7,9</td><td><strong>Satisfatório</strong></td><td>Sinal de atenção — comprometimento da estrogenização cervical. Investigar causas</td><td>Vitamina B6, amoxicilina pré-Ápice; avaliar estradiol periovulatório</td></tr>
+          <tr><td>4,0–5,9</td><td><strong>Limitado</strong></td><td>Alta suspeita de endometriose, hipotireoidismo, hiperprolactinemia ou SOP</td><td>Investigação hormonal completa + ultrassonografia seriada</td></tr>
+          <tr><td>2,0–3,9</td><td><strong>Muito limitado</strong></td><td>Forte evidência de patologia ginecológica significativa — MCS de grupos com RSA no PPVI</td><td>Investigação aprofundada; laparoscopia near-contact considerada</td></tr>
+          <tr><td>0–1,9</td><td><strong>Seco/ausente</strong></td><td>Provável anovulação, falência ovariana precoce ou supressão hormonal intensa</td><td>FSH, LH, E2 basal, AMH; avaliar reserva ovariana</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <h3><span class="ic">📅</span>2.4 O Dia Ápice — Definição, Precisão e Correlação com Ovulação — Capítulo 9</h3>
+      <p>O <strong>Dia Ápice (Peak Day)</strong> é a pedra angular de toda a NPT. Sua definição precisa do Capítulo 9: "O último dia de qualquer descarga que seja transparente, elástica (<em>stretchy</em>) OU lubrificativa. Qualquer uma das três características, sozinha ou em combinação, resulta na classificação da descarga como muco tipo Peak."</p>
+      <p>O Dia Ápice é identificado <em>retrospectivamente</em> — a mulher só o identifica no dia seguinte, quando percebe mudança abrupta para muco mais seco, opaco ou pastoso. Esta é uma característica intrínseca do sistema, não uma limitação: garante que o marcador seja baseado em observação objetiva, não em antecipação.</p>
+      <div class="pbox">
+        <h4>Por que o Dia Ápice, e não o "14º dia"? — Evidência do Livro</h4>
+        <div class="pstep"><div class="psn">1</div><div class="psc"><strong>Variabilidade real documentada</strong><span>Em ciclos de 26–35 dias (considerados "normais"), a ovulação ocorre entre os dias 10 e 22 do ciclo. A suposição de "ovulação no 14º dia" é factualmente incorreta para a maioria das mulheres.</span></div></div>
+        <div class="pstep"><div class="psn">2</div><div class="psc"><strong>Precisão do targeting hormonal (N=620 ciclos)</strong><span>Em estudo de 620 ciclos no PPVI: perfil pós-Ápice de progesterona e estradiol foi corretamente targeted em 609/620 ciclos (98,2%). Apenas 11 ciclos (1,8%) com targeting impreciso — dado extraordinário de precisão metodológica.</span></div></div>
+        <div class="pstep"><div class="psn">3</div><div class="psc"><strong>Precisão do targeting de estradiol periovulatório (N=193 ciclos)</strong><span>Em 193 ciclos avaliados: Peak E2 identificado com precisão em 138/193 (71,5%); com assistência do P+3, precisão acumulada de 83,9%; avaliação razoável em 96,9% do total. Targeting impreciso em apenas 3,1% dos casos.</span></div></div>
+        <div class="pstep"><div class="psn">4</div><div class="psc"><strong>Correlação com ultrassonografia (validade concorrente)</strong><span>A correlação do Dia Ápice com a ruptura folicular documentada por ultrassonografia seriada é altíssima — validando o CrMS como substituto não-invasivo e de baixo custo para o monitoramento ultrassonográfico seriado na identificação da janela periovulatória.</span></div></div>
+      </div>
+      <div class="mono">
+Exemplo Real — Tabela 19-5 (Capítulo 19):
+P+3:  9,4 ng/mL
+P+5: 14,4 ng/mL   →  Σ = 61,2 ng/mL
+P+7: 15,7 ng/mL   →  Média (P̄) = 12,2 ng/mL
+P+9: 13,6 ng/mL   →  Classificação: ADEQUADA (≥ 40)
+P+11: 8,1 ng/mL
+
+Este perfil foi obtido no Dia 22 do ciclo — o mesmo ciclo em que
+o "21º dia" teria capturado um valor de P+2 (fase lútea incipiente),
+potencialmente resultando em diagnóstico falso de defeito lúteo.</div>
+    </div>
+
+    <div class="sec">
+      <h3><span class="ic">🔄</span>2.5 Padrões Complexos — ESP, Amamentação, Pós-Pílula — Capítulo 10</h3>
+      <p>O Capítulo 10 — "Special Instructions and Applications" — cobre situações clínicas que geram padrões atípicos, exigindo abordagem especializada do FCP e do médico NPT. O domínio desses padrões complexos é o que distingue um praticante experiente de um iniciante.</p>
+      <table class="tbl">
+        <thead><tr><th>Situação</th><th>Padrão CrMS Esperado</th><th>Armadilha Diagnóstica</th><th>Conduta NPT</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pós-pílula (1–12 meses)</strong></td><td>Ciclos irregulares, MCS variável, Ápice difícil de identificar</td><td>Confundir padrão de retorno com doença subjacente</td><td>Aguardar 3–4 ciclos; investigar se padrão persistir além de 6 meses</td></tr>
+          <tr><td><strong>Amamentação (lactação)</strong></td><td>Amenorreia + descarga variável mediada por prolactina</td><td>Identificar Ápice durante lactação — exige instrução específica</td><td>Protocolo de instruções de lactação do CrMS — diferenciado do ciclo regular</td></tr>
+          <tr><td><strong>Pós-aborto espontâneo</strong></td><td>Retorno imprevisível — pode ser muito precoce</td><td>Gestação nova antes de menstruação confirmada</td><td>Monitoramento intenso e contínuo desde o pós-aborto imediato</td></tr>
+          <tr><td><strong>Pré-menopausa</strong></td><td>Ciclos irregulares — ovulatórios e anovulatórios alternados</td><td>Assumir menopausa quando ainda há ciclos férteis</td><td>FSH + E2 basal; suporte hormonal seletivo; diferenciação de falência precoce</td></tr>
+          <tr><td><strong>ESP (Essential Sameness Pattern)</strong></td><td>Descarga contínua sem variação identificável ao longo do ciclo</td><td>MCS falsamente estável — Ápice impossível de identificar</td><td>Cultura vaginal, cervical; investigação de endometriose, SOP, hipotireoidismo</td></tr>
+        </tbody>
+      </table>
+      <p>O <strong>Padrão de Mesmice Essencial (ESP)</strong> é especialmente relevante para o médico NPT. Causas a investigar sistematicamente, em ordem de frequência documentada: candidíase recorrente, bacteriose vaginal, clamídia subclínica, ectrópio cervical, endometriose grau I–II, SOP, hipotireoidismo subclínico e hiperprolactinemia. O ESP não é diagnóstico — é um sinal de alarme que exige investigação dirigida.</p>
+    </div>
+
+    <div class="sec">
+      <h3><span class="ic">💡</span>2.6 Charting e Case Management — Capítulos 7 e 11</h3>
+      <p>O Capítulo 7 apresenta os princípios de charting correto. A frente do gráfico CrMS contém 32 dias de observações, com stampo colorido para cada dia (vermelho para menstruação, branco para dias férteis com classificação, verde para dias secos). O verso registra informações adicionais: sintomas, medicações, intercursos, eventos de vida.</p>
+      <p>O Capítulo 11 — "Case Management" — estrutura o processo de análise clínica do gráfico em quatro etapas obrigatórias:</p>
+      <ol>
+        <li><strong>Identificação:</strong> Quais anomalias estão presentes? MCS baixo, TEB, ESP, fase lútea curta, sangramento intermenstrual, padrão pós-pílula</li>
+        <li><strong>Interpretação:</strong> O que cada achado sugere clinicamente? Endometriose (TEB + MCS baixo), defeito lúteo (fase lútea &lt; 10 dias + Σ P baixa), infecção (ESP + cultura positiva)</li>
+        <li><strong>Integração:</strong> Como os achados se inter-relacionam e qual a hipótese diagnóstica unificadora?</li>
+        <li><strong>Recomendações:</strong> Exames solicitados, tratamentos iniciados, encaminhamentos — tudo documentado na Case Management Sheet padronizada</li>
+      </ol>
+      <div class="hl"><p><strong>A Case Management Sheet:</strong> Formulário padronizado do PPVI que estrutura o processo de análise e garante rastreabilidade clínica. Permite que qualquer médico NPT que atenda a paciente posteriormente compreenda o raciocínio diagnóstico documentado. É também o instrumento de coleta de dados para as pesquisas do Instituto.</p></div>
+    </div>
+
+    <div class="sec">
+  <div class="cgrid">
+    <div class="card"><h4>MCS como Preditor de RSA</h4><p>MCS 10,35 em mulheres de fertilidade normal vs. 3,1 em mulheres com RSA (p=.0028 no PPVI). O MCS prediz desfecho reprodutivo — disponível a custo zero pelo charting diário.</p></div>
+    <div class="card"><h4>TEB como Preditor de Endometriose</h4><p>TEB em infertilidade = endometriose confirmada em 60–80% dos casos. Biomarcador prospectivo de altíssimo valor diagnóstico disponível sem custo adicional.</p></div>
+    <div class="card"><h4>Case Management Sheet</h4><p>Formulário padronizado: Identificação → Interpretação → Integração → Recomendações. Garante rastreabilidade clínica e coleta dados para as pesquisas do PPVI.</p></div>
+  </div>
+
+    <div class="sec">
+      <h3><span class="ic">📊</span>2.7 O CrMS como Preditor de Desfecho Reprodutivo — Capítulo 86</h3>
+      <p>O Capítulo 86 — "Summary of NaProTECHNOLOGY Biomarkers" — apresenta dados de pesquisa correlacionando o MCS com desfechos reprodutivos. Estes são alguns dos dados mais impactantes do livro, pois demonstram que o simples monitoramento do muco possui poder preditivo independente.</p>
+      <div class="rdata">
+        <div class="rtag">Figura 86-71 — MCS vs. Desfecho Gestacional (PPVI, 2004)</div>
+        <div class="stats">
+          <div class="stat"><span class="n">10,35</span><span class="l">MCS — controles de<br>fertilidade normal</span></div>
+          <div class="stat"><span class="n">↓ sig.</span><span class="l">MCS em SAB (aborto),<br>ectópica e prematuridade<br>vs. controles (p=.0133)</span></div>
+          <div class="stat"><span class="n">p=.0028</span><span class="l">MCS em SAB vs.<br>fertilidade normal<br>(chi-square)</span></div>
+        </div>
+        <p style="margin-top:12px;font-size:13px;color:var(--ink2);line-height:1.72">Os desfechos gestacionais anômalos (aborto espontâneo, gestação ectópica, parto prematuro) estão associados a MCS significativamente menor que os controles de fertilidade normal — estabelecendo o MCS como biomarcador prospectivo de risco reprodutivo. Casais com MCS cronicamente baixo devem receber investigação hormonal completa <em>antes</em> de tentar gestação.</p>
+      </div>
+    </div>
+
+    <div class="cs">
+      <div class="csh"><div class="badge">Caso Clínico 2.1</div><h4>ESP com candidíase recorrente e LUF — diagnóstico integrado</h4></div>
+      <div class="csb">
+        <div class="csrow">
+          <div class="css"><h5>Apresentação</h5><p>Mulher de 28 anos, 18 meses de infertilidade primária. Queixa de "corrimento constante" há 2 anos. Três ginecologistas disseram que o muco era "normal". Progesterona no 21º dia: 14 ng/mL — laudada como normal pelo laboratório.</p></div>
+          <div class="css"><h5>Análise CrMS</h5><p>MCS médio de 2,3 pontos em 5 ciclos — abaixo dos controles de SAB do PPVI (3,1). Padrão ESP evidente — descarga branco-cremosa contínua sem variação. Nenhum Dia Ápice identificável. Ausência de TEB. Ciclos de 30–34 dias.</p></div>
+        </div>
+        <div class="csrow">
+          <div class="css"><h5>Investigação NPT</h5><p>Cultura vaginal: Candida albicans crescimento moderado. Perfil de 5 valores sincronizado ao Ápice estimado: Σ P = 28 ng/mL (defeito Tipo I). Ultrassonografia seriada: LUF documentado em 3/4 ciclos monitorados. Sem endometriose à laparoscopia.</p></div>
+          <div class="css"><h5>Tratamento e Desfecho</h5><p>Fluconazol + probióticos × 3 meses. Amoxicilina pré-Ápice para melhora do muco (aumento do tipo S). Suporte lúteo progesterona P+3. MCS sobe de 2,3 para 7,4. Dia Ápice identificável. HCG no Ápice para prevenir LUF. Gestação no 3º ciclo de tratamento.</p></div>
+        </div>
+      </div>
+    </div>
+
+
+  <div class="sec"><h3><span class="ic">🏥</span>Caso Clínico 2.2</h3>
+  <div class="cs"><div class="csh"><div class="badge">Caso Clínico</div><h4>MCS de 3,1 como único sinal de alerta — SOP + Hashimoto diagnosticados pelo charting</h4></div>
+  <div class="csb"><div class="csrow">
+    <div class="css"><h5>Apresentação</h5><p>Mulher de 26 anos, 10 meses de tentativa. Ciclos "regulares" de 32–38 dias. Nenhum médico havia investigado pois "ciclos regulares". MCS médio de 3,1 — equivalente ao grupo de RSA do PPVI.</p></div>
+    <div class="css"><h5>Análise do Gráfico</h5><p>Ciclos anovulatórios em 3/5 ciclos monitorados (sem Ápice identificável). Dias secos predominantes. TEB de 2 dias em 2 ciclos. Muco cremoso escasso esporádico. O gráfico apontava claramente para anovulação crônica.</p></div>
+  </div><div class="csrow">
+    <div class="css"><h5>Investigação</h5><p>LH/FSH: 2,8 (razão elevada). HOMA-IR: 2,4 (resistência insulínica leve). TSH: 3,6 mUI/L. Anti-TPO: 165 UI/mL (Hashimoto). USG: &gt; 12 folículos antrais por ovário — confirmando SOP.</p></div>
+    <div class="css"><h5>Tratamento e Desfecho</h5><p>LT4 (TSH alvo &lt; 2,0) + Metformina 500mg 2×/dia por 2 meses. Clomifeno 50mg D3-D7 + HCG no Ápice. Gestação no 2º ciclo de estimulação. O MCS baixo foi o único sinal clínico prospectivo durante 10 meses.</p></div>
+  </div></div></div>
+  </div>
+
+    <div class="qbox">
+      <h3>Avaliação — Módulo 2</h3>
+      <p class="qi">Questões sobre o CrMS, a biologia do muco cervical e os dados de pesquisa do Instituto Pope Paul VI.</p>
+      <div class="qq"><div class="qnum">Questão 01</div><div class="qt">O muco Tipo S (Swim), descrito pelo Prof. Odeblad, é fisiologicamente caracterizado por:</div>
+        <label class="qo"><input type="radio" name="q2a" value="a"> Rede densa que impede a penetração espermática — proteção uterina fora da janela fértil</label>
+        <label class="qo"><input type="radio" name="q2a" value="b"> Canais altamente orientados em paralelo que permitem rápida penetração espermática — velocidade 10–100× superior ao tipo G</label>
+        <label class="qo"><input type="radio" name="q2a" value="c"> Estrutura cristalina que filtra seletivamente espermatozoides com morfologia anormal</label>
+        <label class="qo"><input type="radio" name="q2a" value="d"> Microestrutura de altíssima permeabilidade exclusiva do Dia Ápice</label>
+        <div class="qr" id="r2a"></div>
+      </div>
+      <div class="qq"><div class="qnum">Questão 02</div><div class="qt">De acordo com os dados do Instituto Pope Paul VI (N=620 ciclos), a precisão do targeting pós-Ápice para progesterona e estradiol foi de:</div>
+        <label class="qo"><input type="radio" name="q2b" value="a"> 71,5% dos ciclos — resultado satisfatório mas com margem de erro significativa</label>
+        <label class="qo"><input type="radio" name="q2b" value="b"> 83,9% dos ciclos — melhor que o 21º dia convencional</label>
+        <label class="qo"><input type="radio" name="q2b" value="c"> 98,2% dos ciclos — targeting correto em 609 de 620 ciclos avaliados</label>
+        <label class="qo"><input type="radio" name="q2b" value="d"> 96,9% dos ciclos — para estradiol periovulatório (N=193)</label>
+        <div class="qr" id="r2b"></div>
+      </div>
+      <div class="qq"><div class="qnum">Questão 03</div><div class="qt">O MCS médio de mulheres com história de aborto espontâneo, conforme dados do PPVI, foi de aproximadamente:</div>
+        <label class="qo"><input type="radio" name="q2c" value="a"> 10,35 — equivalente ao das mulheres de fertilidade normal</label>
+        <label class="qo"><input type="radio" name="q2c" value="b"> 7,8 — levemente abaixo do normal mas sem significância estatística</label>
+        <label class="qo"><input type="radio" name="q2c" value="c"> 3,1 — significativamente abaixo dos controles (p=.0028)</label>
+        <label class="qo"><input type="radio" name="q2c" value="d"> 5,5 — na faixa "limitado" mas acima do grupo de aborto</label>
+        <div class="qr" id="r2c"></div>
+      </div>
+      <div class="qq"><div class="qnum">Questão 04</div><div class="qt">Por que a endometriose causa MCS baixo no CrMS, segundo o Capítulo 41 de Hilgers?</div>
+        <label class="qo"><input type="radio" name="q2d" value="a"> A inflamação peritoneal compromete a contração uterina e o transporte do muco</label>
+        <label class="qo"><input type="radio" name="q2d" value="b"> A endometriose causa deficiência documentada de receptores de estrogênio no endocérvix, comprometendo a produção de muco tipo S e P — 77% das pacientes com endometriose têm ciclos limitados ou secos</label>
+        <label class="qo"><input type="radio" name="q2d" value="c"> As prostaglandinas da endometriose inibem diretamente as células secretoras do endocérvix</label>
+        <label class="qo"><input type="radio" name="q2d" value="d"> A endometriose bloqueia a ovulação, reduzindo o estímulo estrogênico para a produção de muco</label>
+        <div class="qr" id="r2d"></div>
+      </div>
+      <button class="cbtn" onclick="chk(2,{q2a:'b',q2b:'c',q2c:'c',q2d:'b'})">Verificar Respostas</button>
+    </div>
+  </div>
+  <div class="mnav"><button class="nbtn" onclick="go(1)">← Módulo 1</button><span style="font-size:11px;color:var(--sage)">Módulo 2 de 9</span><button class="nbtn pri" onclick="go(3)">Próximo Módulo →</button></div>
+</div>
+
+<!-- MODULE 3 -->
+<div class="mod" id="mod-3">
+  <div class="mhdr" data-n="03"><div class="mtag">Módulo 03 · Endocrinologia Reprodutiva</div>
+  <h2>Endocrinologia Reprodutiva e Avaliação Ultrassonográfica</h2>
+  <p class="desc">Aplicar os protocolos de avaliação hormonal sincronizados ao Dia Ápice com dados reais de 620 ciclos do PPVI, interpretar a classificação sonográfica da ovulação e classificar os defeitos lúteos I–V.</p>
+  <div class="mmeta"><div class="mp">5 seções</div><div class="mp">2 casos clínicos</div><div class="mp">Quiz</div></div></div>
+  <div class="mbody">
+
+  <div class="sec"><h3><span class="ic">🧪</span>3.1 Crítica ao "21º Dia" e o Protocolo de 5 Valores — Caps. 19, 23, 24</h3>
+  <p>A suposição de "ovulação no 14º dia" é factualmente incorreta para a maioria das mulheres. Em ciclos de 26–35 dias, o Ápice ocorre entre os dias 10 e 22. Uma mulher com Ápice no dia 20 terá P+7 no dia 27 — não no 21º. Dosar nesse dia capturaria P+1, com valores em ascensão inicial: falso positivo de defeito lúteo. Dados do PPVI (N=620 ciclos): targeting pós-Ápice correto em 609/620 = 98,2% dos ciclos.</p>
+  <div class="pbox"><h4>Protocolo de 5 Valores Pós-Ápice (Capítulo 19)</h4>
+    <div class="pstep"><div class="psn">P+3</div><div class="psc"><strong>Progesterona + E2</strong><span>Início da fase lútea. P deve estar &gt; 4–5 ng/mL em ascensão. Valores muito baixos = defeito lúteo precoce. E2 avalia a produção estrogênica do corpo lúteo jovem.</span></div></div>
+    <div class="pstep"><div class="psn">P+5</div><div class="psc"><strong>Progesterona + E2</strong><span>Ascensão progressiva. Diagnóstico de Tipo II (baixo E2 isolado) mais visível aqui. Correlaciona com qualidade do muco observado neste período.</span></div></div>
+    <div class="pstep"><div class="psn">P+7</div><div class="psc"><strong>Progesterona + E2 — Pico Esperado</strong><span>Valor mais informativo individualmente. Meta: P ≥ 10 ng/mL; Σ 5 valores ≥ 40 ng/mL. Padrão de referência do Instituto Pope Paul VI.</span></div></div>
+    <div class="pstep"><div class="psn">P+9</div><div class="psc"><strong>Progesterona + E2 — Suporte Lúteo Tardio</strong><span>Crítico para implantação (blastocisto chega ao útero em P+6–P+8). Queda abrupta aqui = falha de implantação ou aborto precoce subclínico. Alta sensibilidade para defeito Tipo IV.</span></div></div>
+    <div class="pstep"><div class="psn">P+11</div><div class="psc"><strong>Progesterona + E2 — Declínio Lúteo</strong><span>Declínio esperado. Se valores ainda elevados/em ascensão: suspeitar gestação (β-hCG presente). Se queda precoce (P+9): fase lútea curta = Tipo IV. Determina duração real da fase lútea.</span></div></div>
+  </div>
+  <div class="rdata"><div class="rtag">Dados PPVI — Precisão do Targeting (Tabelas 19-6 e 19-7)</div>
+    <div class="stats">
+      <div class="stat"><span class="n">98,2%</span><span class="l">Targeting correto P+E2<br>N=620 ciclos</span></div>
+      <div class="stat"><span class="n">609/620</span><span class="l">Ciclos com targeting<br>preciso documentado</span></div>
+      <div class="stat"><span class="n">96,9%</span><span class="l">E2 periovulatório<br>corretamente targeted<br>N=193 ciclos</span></div>
+    </div>
+  </div>
+  <table class="tbl"><thead><tr><th>Σ Progesterona</th><th>Classificação PPVI</th><th>Implicação Clínica</th><th>Conduta</th></tr></thead>
+  <tbody>
+    <tr><td>≥ 60 ng/mL</td><td>Excelente</td><td>Fase lútea robusta — prognóstico excelente</td><td>Monitoramento de rotina</td></tr>
+    <tr><td>40–59</td><td>Adequada</td><td>Clinicamente suficiente</td><td>Suporte opcional em tentativa de gestação</td></tr>
+    <tr><td>25–39</td><td>Borderline</td><td>Insuficiência relativa — relevante em RSA</td><td>Progesterona P+3 indicada</td></tr>
+    <tr><td>15–24</td><td>Defeito moderado</td><td>Alta associação com falha de implantação</td><td>Progesterona isomolecular urgente</td></tr>
+    <tr><td>&lt; 15</td><td>Defeito grave</td><td>Virtualmente incompatível com gestação sem suporte</td><td>Investigação etiológica + tratamento imediato</td></tr>
+  </tbody></table>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🔊</span>3.2 Classificação Sonográfica da Ovulação — Caps. 20–22</h3>
+  <p>A ultrassonografia pélvica seriada periovulatória (3–5 exames por ciclo) é uma das contribuições mais originais de Hilgers. Permite visualizar diretamente a ruptura folicular — ou a sua ausência. O LUF é a causa de infertilidade mais frequentemente não diagnosticada na medicina convencional: o folículo luteíniza sem romper, produzindo progesterona suficiente para o "21º dia" ser "normal", mas sem liberação do oócito.</p>
+  <table class="tbl"><thead><tr><th>Padrão</th><th>Sigla</th><th>Achado ao USG</th><th>Prevalência em Inférteis</th><th>Tratamento NPT</th></tr></thead>
+  <tbody>
+    <tr><td>Ovulação Normal</td><td>NO</td><td>Folículo cresce 1–3mm/dia, atinge 18–26mm, colapsa com fluido livre no fundo-de-saco</td><td>Referência</td><td>Nenhum</td></tr>
+    <tr><td>Folículo Não Roto Luteinizado</td><td>LUF</td><td>Folículo cresce até tamanho normal mas NÃO colapsa — corpo lúteo formado sem ovulação real. Fluido peritoneal ausente ou mínimo</td><td>20–35%</td><td>HCG 10.000 UI no Ápice; investigar endometriose</td></tr>
+    <tr><td>Folículo Imaturo</td><td>IFS</td><td>Folículo não atinge ≥14mm antes de luteinar — oócito possivelmente imaturo</td><td>15–25%</td><td>Clomifeno + HMG baixa dose</td></tr>
+    <tr><td>Ruptura Folicular Parcial</td><td>PF</td><td>Colapso incompleto — parte da estrutura persiste. Alta correlação com endometriose</td><td>10–20%</td><td>PEARS + HCG no Ápice</td></tr>
+    <tr><td>Cúmulo Oóforo Visível</td><td>CO+</td><td>Ruptura normal com visualização ecoica do complexo cúmulo-oócito</td><td>~10% dos NO</td><td>Nenhum — prognóstico excelente</td></tr>
+    <tr><td>Ruptura Tardia</td><td>DR</td><td>Folículo &gt; 28mm antes de romper — disfunção do pulso de LH</td><td>5–15%</td><td>HCG antecipado; avaliar eixo hipofisário</td></tr>
+  </tbody></table>
+  </div>
+
+  <div class="sec"><h3><span class="ic">📉</span>3.3 Defeitos da Fase Lútea — Capítulo 35</h3>
+  <div class="cgrid">
+    <div class="card"><h4>Tipo I — Baixa Progesterona Isolada</h4><p>Σ P &lt; 40, E2 adequado. Tratamento: progesterona micronizada 200mg vaginal P+3 até menstruação.</p></div>
+    <div class="card"><h4>Tipo II — Baixo Estradiol Isolado</h4><p>E2 pós-Ápice cronicamente baixo com P limítrofe. MCS geralmente baixo. Tratamento: CERT com 17β-estradiol isomolecular no folicular.</p></div>
+    <div class="card"><h4>Tipo III — Dupla Deficiência</h4><p>P E E2 abaixo do ideal. Forma mais grave. Investigar: hipotireoidismo, hiperprolactinemia, SOP. Tratamento combinado CPRT + CERT.</p></div>
+    <div class="card"><h4>Tipo IV — Fase Lútea Curta</h4><p>Duração &lt; 8 dias pós-Ápice. Alta correlação com abortos precoces e falha de implantação. Tratamento: HCG no Ápice + progesterona P+3.</p></div>
+    <div class="card"><h4>Tipo V — Curva Anormal</h4><p>Valores individuais aceitáveis mas progressão anormal. Requer análise da curva completa — não detectável por dosagem isolada no "21º dia".</p></div>
+    <div class="card"><h4>Deficiência Folicular</h4><p>Crescimento folicular lento, E2 pré-Ápice insuficiente. Compromete MCS e endométrio antes da ovulação. Tratamento: estradiol isomolecular baixo no folicular inicial.</p></div>
+  </div>
+  </div>
+
+  <div class="sec"><h3><span class="ic">⚙️</span>3.4 Diferenças Laboratoriais e Interpretação Clínica — Caps. 23 e 24</h3>
+  <p>Os limites de referência do PPVI foram construídos a partir de mulheres com ovulação comprovada ao ultrassom — não de amostras populacionais gerais que incluem anovulatórias. Pontos críticos para a prática no Brasil:</p>
+  <ul>
+    <li>Converter unidades sempre: 1 ng/mL = 3,18 nmol/L — laudos brasileiros frequentemente em nmol/L</li>
+    <li>A tendência serial (comparação de múltiplos ciclos) é mais informativa que qualquer valor isolado</li>
+    <li>Em ciclos com estimulação folicular, triagem simplificada com P+7 + E2 é suficiente para monitoramento; o perfil de 5 valores é para avaliação diagnóstica inicial</li>
+    <li>Laboratórios que usam eletroquimioluminescência (ECLIA) tendem a valores ligeiramente diferentes dos imunoensaios de fluorescência — validar os limites internos de cada laboratório parceiro</li>
+  </ul>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🏥</span>Caso Clínico 3.1</h3>
+  <div class="cs"><div class="csh"><div class="badge">Caso Clínico</div><h4>LUF recorrente com P "normal" — 2 anos 8 meses de infertilidade não diagnosticada</h4></div>
+  <div class="csb"><div class="csrow">
+    <div class="css"><h5>Apresentação</h5><p>Mulher de 33 anos, 2 anos e 8 meses de infertilidade primária. P no 21º dia em 3 ciclos: 14, 11 e 16 ng/mL — "normais". Um ciclo de FIV falhado. Diagnóstico: "infertilidade inexplicada".</p></div>
+    <div class="css"><h5>Avaliação NPT</h5><p>MCS 6,1. TEB em 2/5 ciclos. Fase lútea 9–11 dias. A P "normal" no 21º dia capturava P+2 da paciente (Ápice no dia 19) — durante a ascensão inicial, não o pico lúteo real.</p></div>
+  </div><div class="csrow">
+    <div class="css"><h5>Ultrassonografia Seriada</h5><p>3 séries ao longo de 3 ciclos: LUF documentado em 2/3 (66%). Folículo crescia até 21–23mm, corpo lúteo formado sem colapso. Fluido peritoneal mínimo. Cúmulo não visível. P "normal" por luteização sem ovulação.</p></div>
+    <div class="css"><h5>Tratamento e Desfecho</h5><p>HCG 10.000 UI IM no Ápice. Suporte lúteo P P+3. Laparoscopia NCL: endometriose grau I excisada. Após 2 ciclos: ovulação confirmada por colapso + CO+. Gestação no 3º ciclo.</p></div>
+  </div></div></div>
+  </div>
+
+  <div class="qbox"><h3>Avaliação — Módulo 3</h3><p class="qi">Questões sobre endocrinologia reprodutiva NPT e dados de pesquisa do PPVI.</p>
+  <div class="qq"><div class="qnum">Questão 01</div><div class="qt">Por que o LUF é a causa de infertilidade mais frequentemente não diagnosticada na medicina convencional?</div>
+    <label class="qo"><input type="radio" name="q3a" value="a"> Porque é rara e os médicos não a conhecem</label>
+    <label class="qo"><input type="radio" name="q3a" value="b"> Porque o folículo luteíniza sem romper — produzindo P suficiente para o "21º dia" ser "normal", mascarando a ausência de ovulação real sem a realização de ultrassonografia seriada</label>
+    <label class="qo"><input type="radio" name="q3a" value="c"> Porque os exames laboratoriais disponíveis não conseguem detectá-la</label>
+    <label class="qo"><input type="radio" name="q3a" value="d"> Porque o LUF não afeta a fertilidade — o oócito é liberado igualmente</label>
+    <div class="qr" id="r3a"></div>
+  </div>
+  <div class="qq"><div class="qnum">Questão 02</div><div class="qt">O Defeito Lúteo Tipo IV é definido especificamente por:</div>
+    <label class="qo"><input type="radio" name="q3b" value="a"> Progesterona baixa com estradiol normal</label>
+    <label class="qo"><input type="radio" name="q3b" value="b"> Estradiol baixo com progesterona limítrofe</label>
+    <label class="qo"><input type="radio" name="q3b" value="c"> Fase lútea com duração menor que 8 dias pós-Ápice, associada a abortos precoces e falha de implantação</label>
+    <label class="qo"><input type="radio" name="q3b" value="d"> Curva hormonal com progressão anormal apesar de valores individuais aceitáveis</label>
+    <div class="qr" id="r3b"></div>
+  </div>
+  <div class="qq"><div class="qnum">Questão 03</div><div class="qt">Segundo os dados do PPVI (N=620 ciclos), a taxa de targeting correto do perfil pós-Ápice foi de:</div>
+    <label class="qo"><input type="radio" name="q3c" value="a"> 71,5%</label>
+    <label class="qo"><input type="radio" name="q3c" value="b"> 83,9%</label>
+    <label class="qo"><input type="radio" name="q3c" value="c"> 96,9%</label>
+    <label class="qo"><input type="radio" name="q3c" value="d"> 98,2% — 609 de 620 ciclos corretamente targeted</label>
+    <div class="qr" id="r3c"></div>
+  </div>
+  <button class="cbtn" onclick="chk(3,{q3a:'b',q3b:'c',q3c:'d'})">Verificar Respostas</button>
+  </div>
+  </div>
+  <div class="mnav"><button class="nbtn" onclick="go(2)">← Módulo 2</button><span style="font-size:11px;color:var(--sage)">Módulo 3 de 9</span><button class="nbtn pri" onclick="go(4)">Próximo →</button></div>
+</div>
+
+<!-- MODULE 4 -->
+<div class="mod" id="mod-4">
+  <div class="mhdr" data-n="04"><div class="mtag">Módulo 04 · Patologias Sistêmicas</div>
+  <h2>Patologias Médicas Específicas na Saúde Global da Mulher</h2>
+  <p class="desc">Identificar e manejar patologias sistêmicas reveladas pelo CrMS: disfunção tireoidiana com SRT3, osteoporose como consequência de ciclos anômalos, e detecção precoce de cânceres ginecológicos pelo monitoramento prospectivo.</p>
+  <div class="mmeta"><div class="mp">5 seções</div><div class="mp">2 casos clínicos</div><div class="mp">Quiz</div></div></div>
+  <div class="mbody">
+
+  <div class="sec"><h3><span class="ic">🦋</span>4.1 Sistema Tireoidiano — Capítulo 36</h3>
+  <p>Mecanismo: TRH elevado (por feedback negativo reduzido do T4) estimula simultaneamente TSH e prolactina pelos lactotrofos hipofisários. A hiperprolactinemia secundária suprime o pulso de GnRH, comprometendo a função lútea. Além disso, o T3 (forma ativa) tem ação direta sobre receptores nas glândulas cervicais — deficiência de T3 = redução da secreção de muco tipo S e P = MCS baixo.</p>
+  <table class="tbl"><thead><tr><th>Parâmetro</th><th>Ref. Laboratorial</th><th>Alvo NPT</th><th>Justificativa</th></tr></thead>
+  <tbody>
+    <tr><td>TSH</td><td>0,5–5,0 mUI/L</td><td>&lt; 2,0 mUI/L</td><td>Valores &gt; 2,5 associados a infertilidade e RSA; &gt; 4,0 contraindicados na gestação (ATA)</td></tr>
+    <tr><td>T4 Livre</td><td>0,8–1,8 ng/dL</td><td>1,2–1,8 ng/dL (metade superior)</td><td>Conversão periférica em T3 requer T4 suficiente</td></tr>
+    <tr><td>T3 Livre</td><td>2,3–4,2 pg/mL</td><td>3,2–4,2 pg/mL (metade superior)</td><td>T3 é a forma biologicamente ativa — T4 normal com T3 baixo indica conversão deficiente</td></tr>
+    <tr><td>Anti-TPO</td><td>&lt; 35 UI/mL</td><td>&lt; 35 UI/mL</td><td>Positividade = Hashimoto — justifica alvo de TSH mais rigoroso e monitoramento frequente</td></tr>
+  </tbody></table>
+  <div class="callout"><div class="lbl">SRT3 — Triiodotironina de Liberação Lenta</div><p>Indicada na Síndrome de Conversão Deficiente: T4 normal-alto mas T3 livre persistentemente baixo apesar de levotiroxina em dose adequada. Dose inicial: 7,5 mcg 2×/dia, ajustada pela clínica e T3 livre. Disponível exclusivamente em farmácia de manipulação — não existe como especialidade farmacêutica no Brasil.</p></div>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🦴</span>4.2 Osteoporose e o CrMS — Capítulo 33</h3>
+  <p>Dados epidemiológicos de 2004 (EUA): 10 milhões com osteoporose declarada, 34 milhões com osteopenia (55% dos &gt; 50 anos), 1,5 milhão de fraturas osteoporóticas/ano (300.000 de quadril, 700.000 vertebrais), custo US$ 10–15 bilhões/ano. A progesterona tem efeito osteoblástico direto — ciclos anovulatórios crônicos = deficit cumulativo de progesterona = menor DMO pré-menopausa.</p>
+  <div class="cgrid">
+    <div class="card"><h4>Monitoramento Precoce</h4><p>Mulheres com MCS cronicamente baixo têm menor DMO em coluna lombar e fêmur mesmo pré-menopausa. O CrMS identifica risco ósseo décadas antes de qualquer fratura.</p></div>
+    <div class="card"><h4>Progesterona e Osso</h4><p>Efeito osteoblástico direto da progesterona isomolecular. Ciclos anovulatórios crônicos = deficit cumulativo de P = perda progressiva de DMO. Dados epidemiológicos de 2004: 34 milhões com osteopenia nos EUA.</p></div>
+    <div class="card"><h4>DMPA vs. P Isomolecular</h4><p>A Depo-Provera (DMPA — artimônio) causa perda óssea dose-dependente — especialmente em adolescentes em fase de acúmulo de massa óssea. Contraste com a P isomolecular, que tem efeito osteoprotetor.</p></div>
+  </div>
+  <div class="rdata"><div class="rtag">Fatores de Risco Identificáveis pelo CrMS</div><p style="font-size:13px;color:var(--ink2);line-height:1.72">Amenorreia &gt; 1 ano · Ciclos anovulatórios frequentes · Defeito lúteo Tipo III crônico · MCS cronicamente baixo · Exercício excessivo com amenorreia atlética · Uso prolongado de DMPA (Depo-Provera) — perda óssea dose-dependente documentada.</p></div>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🔍</span>4.3 Detecção Precoce de Câncer Ginecológico — Capítulo 34</h3>
+  <table class="tbl"><thead><tr><th>Câncer</th><th>Mecanismo Hormonal de Risco</th><th>Marcadores NPT Precoces</th><th>Rastreamento NPT</th></tr></thead>
+  <tbody>
+    <tr><td>Endometrial</td><td>E2 crônico sem progesterona (anovulação, defeito Tipo I não tratado) → hiperplasia → carcinoma</td><td>Ciclos anovulatórios frequentes, sangramento intermenstrual, Σ P &lt; 25 cronicamente</td><td>USG TV com medida endometrial; biopsia se espessamento; investigar IR e SOP</td></tr>
+    <tr><td>Mamário</td><td>Deficit de progesterona isomolecular (protetora da mama) + E2 desbalanceado; ACO &gt; 10 anos aumenta risco</td><td>Defeito lúteo Tipo III crônico; múltiplos ciclos anovulatórios; MCS muito baixo</td><td>Mamografia + USG antecipados; CA 15-3; HE4</td></tr>
+    <tr><td>Ovariano</td><td>Ovulação repetida sem suporte adequado → microtraumas epiteliais; LUF recorrente → cistos progressivos</td><td>LUF recorrente ao USG seriado; cistos persistentes; CA-125 + HE4 elevados</td><td>USG TV seriado; ROMA score; laparoscopia diagnóstica se alto risco</td></tr>
+  </tbody></table>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🩸</span>4.4 Sangramento Uterino Anormal e Cistos — Caps. 31 e 32</h3>
+  <p>Classificação NPT de sangramentos anômalos pela localização no ciclo (determinada pelo gráfico CrMS):</p>
+  <div class="pbox"><h4>Algoritmo NPT — Sangramento por Fase</h4>
+    <div class="pstep"><div class="psn">TEB</div><div class="psc"><strong>Pré-menstrual marrom (&gt; 2 dias)</strong><span>Dados PPVI: TEB em infertilidade = endometriose em 60–80% à laparoscopia. Investigar também: defeito lúteo, endometrite crônica (Enterococcus faecalis — tratável com ampicilina), hiperprolactinemia.</span></div></div>
+    <div class="pstep"><div class="psn">Folicular</div><div class="psc"><strong>Sangramento pré-Ápice</strong><span>Pólipo endometrial, mioma submucoso, cervicite, ruptura de cisto folicular. Histeroscopia + culturas.</span></div></div>
+    <div class="pstep"><div class="psn">Lútea</div><div class="psc"><strong>Sangramento pós-Ápice</strong><span>Endometrite, pólipo, insuficiência lútea grave. Cultura endometrial + histeroscopia.</span></div></div>
+    <div class="pstep"><div class="psn">Menorragia</div><div class="psc"><strong>Fluxo aumentado/prolongado</strong><span>Adenomiose, miomatose, von Willebrand (obrigatório em adolescentes com menorragia severa), hipotireoidismo. Fator vWF deve ser investigado rotineiramente.</span></div></div>
+  </div>
+  <p>Cistos ovarianos (Cap. 31): distinguir cistos foliculares persistentes (&gt; 7 dias pós-Ápice) de cistos lúteos persistentes (corpo lúteo que persiste além da menstruação) — abordagens distintas. O monitoramento ultrassonográfico seriado NPT frequentemente resolve o diagnóstico e dispensa cirurgia imediata.</p>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🏥</span>Caso Clínico 4.1</h3>
+  <div class="cs"><div class="csh"><div class="badge">Caso Clínico</div><h4>Hashimoto com síndrome de conversão deficiente — resolução com SRT3</h4></div>
+  <div class="csb"><div class="csrow">
+    <div class="css"><h5>Apresentação</h5><p>Mulher de 31 anos, infertilidade por 20 meses. TSH = 3,4 mUI/L (normal para laboratório). T4 livre: 0,9 ng/dL. Sem queixas de hipotireoidismo. MCS médio de 3,8 — na faixa de alto risco do PPVI.</p></div>
+    <div class="css"><h5>Investigação Ampliada</h5><p>T3 livre: 2,6 pg/mL (limite inferior). Anti-TPO: 187 UI/mL (Hashimoto). USG tireoidiano: parênquima heterogêneo. Prolactina: 24 ng/mL (hiperprolactinemia secundária via TRH).</p></div>
+  </div><div class="csrow">
+    <div class="css"><h5>Diagnóstico</h5><p>Hashimoto com síndrome de conversão deficiente (T4 normal, T3 baixo). Hiperprolactinemia secundária comprometendo função lútea e muco cervical.</p></div>
+    <div class="css"><h5>Tratamento e Desfecho</h5><p>LT4 25 mcg/dia (TSH alvo &lt; 2,0). SRT3 7,5 mcg 2×/dia após 6 semanas (T3 persistia em 2,8). Após 3 meses: MCS → 7,9. Prolactina → 14 ng/mL. Gestação no 2º ciclo.</p></div>
+  </div></div></div>
+  </div>
+
+  <div class="qbox"><h3>Avaliação — Módulo 4</h3><p class="qi">Questões sobre patologias sistêmicas na abordagem NPT.</p>
+  <div class="qq"><div class="qnum">Questão 01</div><div class="qt">O mecanismo pelo qual hipotireoidismo subclínico causa hiperprolactinemia funcional é:</div>
+    <label class="qo"><input type="radio" name="q4a" value="a"> Inibição direta da dopamina hipotalâmica pelo T4 reduzido</label>
+    <label class="qo"><input type="radio" name="q4a" value="b"> TRH elevado estimula simultaneamente TSH e prolactina pelos lactotrofos hipofisários — a hiperprolactinemia resultante suprime o pulso de GnRH</label>
+    <label class="qo"><input type="radio" name="q4a" value="c"> Anticorpos Anti-TPO estimulam diretamente os lactotrofos hipofisários</label>
+    <label class="qo"><input type="radio" name="q4a" value="d"> T3 reduzido inibe a síntese hepática de SHBG, elevando a prolactina livre</label>
+    <div class="qr" id="r4a"></div>
+  </div>
+  <div class="qq"><div class="qnum">Questão 02</div><div class="qt">O TEB (Tail-End Brown Bleeding), quando presente em pacientes com infertilidade, está associado a endometriose confirmada laparoscopicamente em:</div>
+    <label class="qo"><input type="radio" name="q4b" value="a"> 20–30% dos casos</label>
+    <label class="qo"><input type="radio" name="q4b" value="b"> 40–50% dos casos</label>
+    <label class="qo"><input type="radio" name="q4b" value="c"> 60–80% dos casos — tornando-o marcador prospectivo de alto valor diagnóstico</label>
+    <label class="qo"><input type="radio" name="q4b" value="d"> &gt; 90% — confirmação quase universal</label>
+    <div class="qr" id="r4b"></div>
+  </div>
+  <button class="cbtn" onclick="chk(4,{q4a:'b',q4b:'c'})">Verificar Respostas</button>
+  </div>
+  </div>
+  <div class="mnav"><button class="nbtn" onclick="go(3)">← Módulo 3</button><span style="font-size:11px;color:var(--sage)">Módulo 4 de 9</span><button class="nbtn pri" onclick="go(5)">Próximo →</button></div>
+</div>
+
+<!-- MODULE 5 -->
+<div class="mod" id="mod-5">
+  <div class="mhdr" data-n="05"><div class="mtag">Módulo 05 · Terapêutica Hormonal</div>
+  <h2>Terapêutica Médica e Hormonal Cooperativa</h2>
+  <p class="desc">Dominar a bioquímica dos hormônios isomoleculares versus artimônios, os protocolos CPRT/CERT sincronizados ao ciclo, o manejo completo de TPM/PMDD com dados do PPVI, e o protocolo de emergência para depressão pós-parto.</p>
+  <div class="mmeta"><div class="mp">6 seções</div><div class="mp">2 casos clínicos</div><div class="mp">Quiz</div></div></div>
+  <div class="mbody">
+
+  <div class="sec"><h3><span class="ic">⚗️</span>5.1 Isomoleculares vs. Artimônios — Capítulo 26</h3>
+  <p>O termo "artimônio" foi cunhado por Hilgers para distinguir hormônios sintéticos patenteáveis dos biologicamente idênticos. Os receptores esteróides reconhecem os hormônios por estrutura tridimensional — uma modificação química para patenteamento altera o encaixe, gera metabólitos sem equivalente fisiológico e efeitos colaterais ausentes no hormônio natural. O Women's Health Initiative (WHI, 2002) demonstrou que a MPA (medroxiprogesterona acetato) — um artimônio — aumenta risco de câncer mamário e eventos cardiovasculares. A progesterona isomolecular tem perfil de segurança radicalmente distinto.</p>
+  <div class="cmp">
+    <div class="cc"><div class="cch">Hormônios Isomoleculares</div>
+      <div class="cci">Estrutura molecular idêntica ao hormônio endógeno</div>
+      <div class="cci">Afinidade plena e seletividade correta aos receptores</div>
+      <div class="cci">Metabolizados pelas vias fisiológicas normais</div>
+      <div class="cci">Progesterona USP micronizada — bioequivalente à endógena</div>
+      <div class="cci">17β-estradiol — única forma biologicamente ativa</div>
+      <div class="cci">Sem patente → dose individualizada por manipulação</div>
+      <div class="cci">Efeito osteoblástico, neuroprotetor, cardiobenéfico documentado</div>
+    </div>
+    <div class="cc"><div class="cch">Artimônios — Sintéticos</div>
+      <div class="cci">Estrutura modificada quimicamente para patenteamento</div>
+      <div class="cci">Encaixe parcial — agonismo e antagonismo mistos nos receptores</div>
+      <div class="cci">Metabólitos sem equivalente fisiológico</div>
+      <div class="cci">Medroxiprogesterona acetato (MPA) — não é progesterona</div>
+      <div class="cci">Etinilestradiol (EE2) — não encontrado naturalmente no organismo</div>
+      <div class="cci">Patente → doses industriais fixas, não individualizáveis</div>
+      <div class="cci">WHI 2002: MPA + CEE = ↑ câncer mamário + ↑ risco cardiovascular</div>
+    </div>
+  </div>
+  <table class="tbl"><thead><tr><th>Formulação</th><th>Dose Típica</th><th>Mecanismo/Vantagem</th><th>Indicação Principal NPT</th></tr></thead>
+  <tbody>
+    <tr><td>P Oral Micronizada</td><td>200–400mg/noite</td><td>Metabolismo de 1ª passagem hepático → alogregnanolona (efeito GABA sedativo benéfico à noite). Alta absorção com gordura</td><td>Suporte lúteo, TPM, PMDD, perimenopausa</td></tr>
+    <tr><td>P Vaginal (cápsula manipulada)</td><td>100–400mg/dose</td><td>"Efeito uterino de 1ª passagem" — concentração endometrial muito superior à sérica. Menos sedação sistêmica</td><td>Suporte gestacional, RSA, suporte lúteo</td></tr>
+    <tr><td>P Injetável IM em óleo (manipulada)</td><td>50–600mg</td><td>Liberação sustentada 5–7 dias. Nível sérico constante. Única via para dose de ataque em PPD grave</td><td>PPD (ataque), prematuridade (17-OHPC), RSA grave</td></tr>
+    <tr><td>P Sublingual/Transdérmica</td><td>Variável</td><td>Absorção rápida (SL) ou variável (transdérmica). Creme transdérmico tem absorção inconsistente</td><td>Complementação; perimenopausa leve</td></tr>
+  </tbody></table>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🔁</span>5.2 CPRT e CERT — Capítulo 27</h3>
+  <p><strong>CPRT (Cooperative Progesterone Replacement Therapy):</strong> progesterona isomolecular do P+3 ao início da menstruação. Não suprime a ovulação — suporta o ciclo existente. Indicações: defeitos lúteos Tipos I, II, IV e V, infertilidade, RSA, TPM severa. <strong>CERT (Cooperative Estrogen Replacement Therapy):</strong> 17β-estradiol isomolecular no início do folicular para otimizar crescimento endometrial e qualidade do muco. Indicação: defeito Tipo II, MCS baixo por hipoestrogenismo, menopausa precoce.</p>
+  <div class="hl"><p><strong>Princípio fundamental:</strong> CPRT/CERT trabalham em sincronia com o ciclo — não o substituem. Os hormônios são administrados nas fases onde a deficiência foi documentada. Muitas pacientes tratadas por 3–6 ciclos normalizam a função lútea de forma sustentada e podem descontinuar o suporte mantendo o benefício.</p></div>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🧠</span>5.3 TPM e PMDD — Fisiopatologia e Protocolo de 4 Etapas — Capítulo 29</h3>
+  <p>Fisiopatologia NPT: eixo progesterona → beta-endorfinas → neuroregulação. A progesterona da fase lútea estimula a síntese hipotalâmica de beta-endorfinas. Quando cai abruptamente no final da fase lútea → queda concomitante das beta-endorfinas → síndrome de abstinência endorfínica: irritabilidade, ansiedade, craving por carboidratos, hipersensibilidade à dor, insônia. Isso explica por que os antidepressivos serotoninérgicos falham em muitas pacientes com PMDD — o mecanismo não é serotonérgico, é endorfínico.</p>
+  <div class="pbox"><h4>Protocolo PPVI para TPM/PMDD — 4 Etapas</h4>
+    <div class="pstep"><div class="psn">1</div><div class="psc"><strong>Diagnóstico e Correlação Temporal</strong><span>Diário de sintomas × 2 ciclos sincronizado ao gráfico CrMS. Confirmar: sintomas iniciam no período pós-Ápice (P+7 a P+11) e cessam com a menstruação — padrão patognomônico. Descartar hipotireoidismo, hiperprolactinemia, depressão primária.</span></div></div>
+    <div class="pstep"><div class="psn">2</div><div class="psc"><strong>Intervenções Não Farmacológicas</strong><span>Exercício aeróbico 30 min 5×/sem (eleva beta-endorfinas basais). Eliminar cafeína, álcool, açúcar refinado no pré-menstrual. Magnésio glicinato 400mg/dia. Vitamina B6 50–100mg/dia (cofator na síntese de dopamina e serotonina).</span></div></div>
+    <div class="pstep"><div class="psn">3</div><div class="psc"><strong>Progesterona Isomolecular P+3</strong><span>200–400mg oral à noite ou vaginal, do P+3 à menstruação. Suaviza a queda abrupta de progesterona/beta-endorfinas. Suficiente para casos moderados. Resposta em 1–2 ciclos. Avaliar Σ P para ajuste de dose.</span></div></div>
+    <div class="pstep"><div class="psn">4</div><div class="psc"><strong>Naltrexona em Baixa Dose (LDN) — 1,5 a 4,5 mg/noite</strong><span>Bloqueio transitório noturno dos receptores opioides → upregulation compensatório → maior sensibilidade às beta-endorfinas endógenas. Particularmente eficaz no componente emocional do PMDD. Combinar com progesterona conforme resposta clínica.</span></div></div>
+  </div>
+  </div>
+
+  <div class="sec"><h3><span class="ic">💙</span>5.4 Depressão Pós-Parto — Capítulo 30</h3>
+  <p>Fisiopatologia: durante a gestação a termo, a placenta produz P em níveis 100–200× superiores ao ciclo normal (pico de 150–200 ng/mL). Expulsão placentária = colapso de &gt; 99% em 48–72h. Para a maioria das mulheres, o sistema neurológico adapta-se. Para uma minoria — possivelmente com polimorfismo dos receptores de P/GABA-A — esse colapso precipita PPD grave. Estudos de Fase I e II do PPVI: progesterona isomolecular IM em dose de ataque resultou em melhora dramática dentro de <strong>24–72 horas</strong> — velocidade impossível para qualquer antidepressivo convencional (2–6 semanas de latência).</p>
+  </div>
+
+  <div class="sec"><h3><span class="ic">📊</span>5.5 Eixo HPG e Disfunção por Estresse — Capítulo 28</h3>
+  <p>O estresse crônico impacta o eixo reprodutivo: cortisol elevado inibe GnRH hipotalâmico; beta-endorfinas elevadas (exercício excessivo, privação de sono, estresse psicossocial) suprimem adicionalmente o pulso de GnRH. Resultado documentado no CrMS: ciclos alongados, Ápice tardio ou ausente, MCS reduzido. O gráfico CrMS funciona como <em>biomarcador não-invasivo de estresse biológico cumulativo</em>.</p>
+  <table class="tbl"><thead><tr><th>Causa de Disfunção HPG</th><th>Mecanismo</th><th>Achados Hormonais</th><th>Padrão CrMS</th></tr></thead>
+  <tbody>
+    <tr><td>Estresse crônico</td><td>↑ Beta-endorfinas → ↓ GnRH pulsátil</td><td>LH, FSH e E2 baixos</td><td>Ciclos longos, Ápice tardio ou ausente</td></tr>
+    <tr><td>Hipotireoidismo</td><td>↑ TRH → ↑ Prolactina → ↓ GnRH</td><td>TSH alto, Prolactina alta</td><td>MCS baixo, TEB, fase lútea curta</td></tr>
+    <tr><td>Hiperprolactinemia primária</td><td>Prolactina suprime GnRH diretamente</td><td>Prolactina alta, E2 baixo</td><td>Ciclos secos, anovulação</td></tr>
+    <tr><td>SOP</td><td>↑ Beta-endorfinas hipotalâmicas → LH/FSH desbalanceado</td><td>LH alto, testosterona alta</td><td>Anovulação, sem Ápice definido</td></tr>
+    <tr><td>Exercício excessivo</td><td>↓ Leptina + ↑ Beta-endorfinas</td><td>FSH, LH, E2 todos baixos</td><td>Ciclos secos, amenorreia atlética</td></tr>
+  </tbody></table>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🏥</span>Casos Clínicos 5.1 e 5.2</h3>
+  <div class="cs"><div class="csh"><div class="badge">Caso Clínico 5.1</div><h4>PMDD grave refratária à sertralina — resolução com progesterona e LDN</h4></div>
+  <div class="csb"><div class="csrow">
+    <div class="css"><h5>Apresentação</h5><p>Mulher de 34 anos, 10 dias pré-menstruais com irritabilidade severa, choro fácil, insônia e craving intenso por doces. Sertralina 50mg há 4 meses sem melhora. Nega sintomas fora da fase pré-menstrual.</p></div>
+    <div class="css"><h5>Avaliação NPT</h5><p>Diário × 2 ciclos: sintomas iniciando em P+8 e cessando 24h após menstruação. Σ P = 34 ng/mL (borderline). E2 pós-Ápice adequado. TSH = 1,8 mUI/L.</p></div>
+  </div><div class="csrow">
+    <div class="css"><h5>Diagnóstico</h5><p>PMDD com deficit lúteo borderline (Tipo I leve). Queda de P em P+8–P+9 correlacionada com início dos sintomas — confirma fisiopatologia endorfínica e explica ausência de resposta à sertralina.</p></div>
+    <div class="css"><h5>Tratamento e Resultado</h5><p>Progesterona 200mg oral/noite P+3 + LDN 3mg/noite. Em 2 ciclos: redução de 75% dos sintomas. Sertralina descontinuada. Seguimento de 18 meses sem recorrência.</p></div>
+  </div></div></div>
+  <div class="cs" style="margin-top:16px"><div class="csh"><div class="badge">Caso Clínico 5.2</div><h4>PPD grave — reversão em 36h com progesterona IM</h4></div>
+  <div class="csb"><div class="csrow">
+    <div class="css"><h5>Apresentação</h5><p>Mulher de 29 anos, 3 semanas pós-parto. Choro incessante, incapacidade de cuidar do bebê, insônia, ideação passiva. Edinburgh: 18/30. Sertralina há 5 dias sem melhora.</p></div>
+    <div class="css"><h5>Avaliação e Tratamento</h5><p>P sérica: 0,4 ng/mL (colapso pós-placentário — &gt; 99% de queda em 72h). Progesterona USP IM: 400mg dose ataque, 200mg em 48h, 100mg semanais × 6 semanas com redução gradual. Em 36 horas: Edinburgh de 18 → 7. Vínculo materno-filial restabelecido. Sertralina desnecessária.</p></div>
+  </div></div></div>
+  </div>
+
+  <div class="cgrid">
+    <div class="card"><h4>GnRH Pulsátil</h4><p>Pulsos de GnRH a cada 60–90 minutos estimulam FSH e LH em padrão fisiológico. Qualquer interferência na frequência ou amplitude desses pulsos — por estresse, prolactina, beta-endorfinas — compromete toda a cascata reprodutiva.</p></div>
+    <div class="card"><h4>Activina-Inibina-Folistatina</h4><p>As inibinas (A e B) das células da granulosa suprimem seletivamente o FSH hipofisário. Na SOP, o desequilíbrio desse sistema contribui para seleção folicular múltipla sem dominância — base dos "ninhos" policísticos.</p></div>
+    <div class="card"><h4>Deficiência de Receptor</h4><p>Hipótese de Hilgers: em algumas mulheres, o problema não é a produção hormonal, mas a sensibilidade dos receptores. Isso explicaria por que pacientes com valores "normais" ainda têm disfunção reprodutiva documentada.</p></div>
+  </div>
+  <div class="qbox"><h3>Avaliação — Módulo 5</h3><p class="qi">Questões sobre terapêutica hormonal cooperativa.</p>
+  <div class="qq"><div class="qnum">Questão 01</div><div class="qt">O mecanismo de ação da LDN (Naltrexona em Baixa Dose) no PMDD é:</div>
+    <label class="qo"><input type="radio" name="q5a" value="a"> Inibição da recaptação de serotonina — mecanismo antidepressivo clássico</label>
+    <label class="qo"><input type="radio" name="q5a" value="b"> Bloqueio transitório noturno dos receptores opioides → upregulation compensatório → maior sensibilidade às beta-endorfinas endógenas que caem no final da fase lútea</label>
+    <label class="qo"><input type="radio" name="q5a" value="c"> Supressão da produção de progesterona para estabilizar a flutuação hormonal</label>
+    <label class="qo"><input type="radio" name="q5a" value="d"> Estimulação direta da síntese de GABA hipotalâmico</label>
+    <div class="qr" id="r5a"></div>
+  </div>
+  <div class="qq"><div class="qnum">Questão 02</div><div class="qt">O WHI (2002) é relevante para a NPT porque demonstrou que:</div>
+    <label class="qo"><input type="radio" name="q5b" value="a"> A terapia hormonal deve ser abandonada completamente após a menopausa</label>
+    <label class="qo"><input type="radio" name="q5b" value="b"> A MPA (medroxiprogesterona acetato — artimônio) aumenta risco de câncer mamário e eventos cardiovasculares, enquanto a progesterona isomolecular (estudo ESTHER, 2008) não apresenta esses riscos</label>
+    <label class="qo"><input type="radio" name="q5b" value="c"> Os hormônios isomoleculares têm os mesmos riscos que os sintéticos</label>
+    <label class="qo"><input type="radio" name="q5b" value="d"> A terapia hormonal combinada é segura quando iniciada antes da menopausa</label>
+    <div class="qr" id="r5b"></div>
+  </div>
+  <button class="cbtn" onclick="chk(5,{q5a:'b',q5b:'b'})">Verificar Respostas</button>
+  </div>
+  </div>
+  <div class="mnav"><button class="nbtn" onclick="go(4)">← Módulo 4</button><span style="font-size:11px;color:var(--sage)">Módulo 5 de 9</span><button class="nbtn pri" onclick="go(6)">Próximo →</button></div>
+</div>
+
+<!-- MODULE 6 -->
+<div class="mod" id="mod-6">
+  <div class="mhdr" data-n="06"><div class="mtag">Módulo 06 · Infertilidade e RSA</div>
+  <h2>Avaliação de Infertilidade e Aborto Espontâneo Recorrente</h2>
+  <p class="desc">Aplicar o protocolo escalonado de investigação da infertilidade, compreender os mecanismos moleculares da endometriose (deficiência de receptores de LH) e SOP sobre a fertilidade, e dominar os normogramas de progesterona gestacional para prevenção do RSA.</p>
+  <div class="mmeta"><div class="mp">7 secoes</div><div class="mp">2 casos</div><div class="mp">Quiz</div></div></div>
+  <div class="mbody">
+  <div class="sec"><h3><span class="ic">🪜</span>6.1 Protocolo Escalonado NPT — Capítulo 40</h3>
+  <div class="pbox"><h4>A Escada de Investigacao NPT — 7 Degraus</h4>
+    <div class="pstep"><div class="psn">1</div><div class="psc"><strong>CrMS + Educacao do Casal (3-4 ciclos)</strong><span>Identificacao precisa do Dia Apice. Timing otimizado (P-2, P-1, P, P+1). MCS calculado. TEB, ESP, padrao anomalo identificados. Lubrificantes nao espermicidas — KY e Astroglide tem efeito deletério documentado sobre motilidade espermática.</span></div></div>
+    <div class="pstep"><div class="psn">2</div><div class="psc"><strong>Fator Masculino</strong><span>Espermograma com morfologia estrita de Kruger (normal maior ou igual a 4%). Cultura seminal. DNA fragmentado espermático se limítrofe ou falhas repetidas. Tratamento andrológico antes de prosseguir.</span></div></div>
+    <div class="pstep"><div class="psn">3</div><div class="psc"><strong>Perfil Hormonal Feminino Completo</strong><span>FSH D2-D3, LH, E2 basal, AMH, prolactina, DHEA-S, testosterona T/L, SHBG, 17-OH progesterona, cortisol. Perfil pos-Apice (5 valores P+E2). TSH, T4L, T3L, Anti-TPO.</span></div></div>
+    <div class="pstep"><div class="psn">4</div><div class="psc"><strong>Ultrassonografia Seriada Periovulatória</strong><span>Série de 3-5 exames para classificação do padrao ovulatório (NO, LUF, IFS, PF, CO+, DR). Contagem de foliculos antrais (CFA). Avaliação endometrial (espessura, padrao trilaminar). Doppler de artérias uterinas se indicado.</span></div></div>
+    <div class="pstep"><div class="psn">5</div><div class="psc"><strong>Fator Cervical</strong><span>Teste pos-coito no dia de muco tipo 10 (P-1 ou P) — maxima receptividade cervical. Normal: maior ou igual a 5 espermatozoides progressivos por campo de alta potencia. Se anormal: cultura cervical, vitamina B6, amoxicilina.</span></div></div>
+    <div class="pstep"><div class="psn">6</div><div class="psc"><strong>Avaliacao Uterina e Tubaria</strong><span>HSG com cateterismo seletivo se oclusao proximal. Histeroscopia se polipo/sinéquia suspeitos. Laparoscopia near-contact se endometriose suspeita (TEB, MCS menor que 6, dor pelvica). A laparoscopia é o padrao-ouro — HSG tem 15-30% de falsos positivos.</span></div></div>
+    <div class="pstep"><div class="psn">7</div><div class="psc"><strong>Estimulacao Folicular se Indicada</strong><span>Clomifeno 50-100mg D3-D7 + HCG 10.000 UI no Apice. Ou HMG 37,5-75 UI com ajuste escalonado. Cancelar ciclo se mais de 2 foliculos maior ou igual a 16mm. Suporte lúteo obrigatório em todo ciclo estimulado.</span></div></div>
+  </div>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🔬</span>6.2 Endometriose — Receptores de LH e Mecanismos — Caps. 41 e 42</h3>
+  <p>Dado fundamental do Capitulo 41 (Figura 41-22): concentracoes de receptores de LH nos foliculos de Graaf foram medidas em mulheres com endometriose vs. controles. Resultado: receptores de LH começam a diminuir na última semana pré-menstrual e continuam reduzidos nas primeiras 2 semanas do ciclo seguinte nas mulheres com endometriose. Esta deficiencia de receptor de LH é o mecanismo molecular que explica a sindrome LUF — o folículo nao consegue responder adequadamente ao pico de LH e nao rompe.</p>
+  <div class="rdata"><div class="rtag">Figura 41-24 — MCS e Endometriose (PPVI, 2004)</div>
+    <div class="stats">
+      <div class="stat"><span class="n">10,35</span><span class="l">MCS controles ferteis normais</span></div>
+      <div class="stat"><span class="n">Reduzido</span><span class="l">MCS em mulheres com endometriose confirmada</span></div>
+      <div class="stat"><span class="n">77%</span><span class="l">Pacientes com endometriose com ciclos de muco limitados ou secos ao CrMS</span></div>
+    </div>
+    <p style="font-size:13px;line-height:1.72;color:var(--ink2)">Mecanismo molecular: deficiencia de receptores de estrogênio no endocérvix identificada em mulheres com endometriose — comprometendo a produção de muco tipo S e P. Resultado: MCS baixo como marcador prospectivo de endometriose anos antes do diagnóstico laparoscópico.</p>
+  </div>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🔄</span>6.3 SOP — Beta-Endorfinas e Tratamento — Capítulo 43</h3>
+  <p>A SOP na perspectiva NPT: hipersecrecao de beta-endorfinas hipotalamicas suprime o pulso de GnRH, gerando padrao anômalo de LH (alta amplitude e alta frequencia), que estimula a teca ovariana excessivamente (hiperandrogenismo) sem selecao folicular dominante adequada (anovulacao cronica).</p>
+  <table class="tbl"><thead><tr><th>Parametro</th><th>Achado na SOP</th><th>Significado</th><th>Tratamento NPT</th></tr></thead>
+  <tbody>
+    <tr><td>CrMS</td><td>Anovulacao, sem Apice definido, ciclos longos</td><td>Diagnostico funcional de anovulacao</td><td>Base para indicacao de inducao</td></tr>
+    <tr><td>LH/FSH</td><td>Razao maior que 2,0 (frequentemente maior que 3)</td><td>Hipersecrecao de LH por pulso anomalo de GnRH</td><td>LDN pode normalizar o pulso de GnRH na SOP</td></tr>
+    <tr><td>Testosterona</td><td>Total e/ou livre elevadas</td><td>Hiperandrogenismo ovariano por LH excessivo</td><td>Metformina se IR; espironolactona se hirsutismo severo</td></tr>
+    <tr><td>HOMA-IR</td><td>Elevado em 50-80% das SOP</td><td>Hiperinsulinemia estimula teca ovariana</td><td>Metformina 500-1000mg 2x por dia + dieta baixo IG</td></tr>
+    <tr><td>17-OH Progesterona basal</td><td>Elevada em subset (maior que 200 ng/dL)</td><td>Deficiencia parcial de 21-hidroxilase</td><td>Prednisona baixa dose se confirmado; aconselhamento genetico</td></tr>
+  </tbody></table>
+  </div>
+
+    <div class="cgrid">
+    <div class="card"><h4>Defeito Lúteo (40–60%)</h4><p>Causa mais frequente de RSA — frequentemente não investigada. Σ P &lt; 40 ng/mL em fase lútea, fase lútea &lt; 8 dias. Totalmente tratável com suporte hormonal isomolecular.</p></div>
+    <div class="card"><h4>Distúrbios Ovulatórios (15–25%)</h4><p>LUF e IFS comprometem a qualidade do oócito e o suporte inicial de progesterona. Identificados apenas pela ultrassonografia seriada — invisíveis à dosagem hormonal isolada.</p></div>
+    <div class="card"><h4>Endometriose (20–35%)</h4><p>Presente em até 35% das pacientes com RSA. O ambiente inflamatório peritoneal compromete a qualidade do oócito e o processo de implantação. Tratável com PEARS.</p></div>
+    <div class="card"><h4>Hipotireoidismo (10–15%)</h4><p>TSH &gt; 2,5 mUI/L associado a RSA em múltiplos estudos. Hashimoto com Anti-TPO positivo indica monitoramento rigoroso durante a gestação.</p></div>
+  </div>
+  <div class="sec"><h3><span class="ic">🛡️</span>6.4 RSA — Normogramas e Protocolo — Capítulo 57</h3>
+  <p>Normogramas gestacionais construídos a partir de tres populacoes: controles normais, gestacoes com história de problemas reprodutivos, e grupos com aborto em curso, placenta previa, prematuridade. Os limites sao clinicamente robustos — baseados em desfechos documentados, nao arbitrarios.</p>
+  <table class="tbl"><thead><tr><th>Zona</th><th>Semanas</th><th>P Minima (ng/mL)</th><th>Suporte NPT se Abaixo</th><th>Contexto Fisiologico</th></tr></thead>
+  <tbody>
+    <tr><td>Zona 1</td><td>1-4 (pre-implantacao)</td><td>maior ou igual a 10-15</td><td>Progesterona vaginal imediata</td><td>Implantacao depende de endometrio com suporte adequado de P</td></tr>
+    <tr><td>Zona 2</td><td>5-8</td><td>maior ou igual a 25</td><td>P vaginal + HCG se queda rapida</td><td>Transicao gradual corpo lúteo para placenta</td></tr>
+    <tr><td>Zona 3</td><td>9-12</td><td>maior ou igual a 40</td><td>P IM se oral/vaginal insuficiente; monitoramento semanal</td><td>Placenta progressivamente predominante</td></tr>
+    <tr><td>Zona 4</td><td>13+</td><td>maior ou igual a 60-80</td><td>Manutencao em insuficiencia placentaria documentada</td><td>Placenta deve sustentar producao</td></tr>
+  </tbody></table>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🏥</span>Caso Clinico 6.1</h3>
+  <div class="cs"><div class="csh"><div class="badge">Caso Clinico</div><h4>4 abortos — causas multiplas tratáveis identificadas pela NPT</h4></div>
+  <div class="csb"><div class="csrow">
+    <div class="css"><h5>Apresentacao</h5><p>Mulher de 35 anos, 4 abortos entre 5 e 8 semanas. Cariótipo normal. Painel autoimune negativo. Trombofilia descartada. Especialistas: "eventos aleatórios". 2 ciclos de FIV falhados.</p></div>
+    <div class="css"><h5>Avaliacao NPT</h5><p>MCS 4,8. TEB em todos os ciclos. Fase lutea 9 dias. Sigma P = 31 ng/mL. P em Zona 1 gestacional (ultimas 2 gestacoes monitoradas): 8 e 11 ng/mL — abaixo do minimo de 15. TSH: 3,1 mUI/L. Anti-TPO: 220 UI/mL.</p></div>
+  </div><div class="csrow">
+    <div class="css"><h5>Diagnostico Integrado</h5><p>RSA por soma de causas: defeito lúteo Tipo I + Hashimoto com TSH subotimo + LUF ocasional (1/3 ciclos) + endometriose grau I (laparoscopia NCL). Nenhuma causa isolada suficiente — soma clinicamente relevante.</p></div>
+    <div class="css"><h5>Tratamento</h5><p>PEARS para endometriose. LT4 (TSH menor que 2,0). P P+3 em cada ciclo. Na gestacao seguinte: P semanal mantendo Zona 2 maior ou igual a 28 ng/mL. Parto a 38 semanas. RN saudavel. Diagnostico correto apos 4 abortos e 2 FIVs.</p></div>
+  </div></div></div>
+  </div>
+
+  <div class="qbox"><h3>Avaliacao — Modulo 6</h3><p class="qi">Questoes sobre infertilidade e RSA na abordagem NPT.</p>
+  <div class="qq"><div class="qnum">Questao 01</div><div class="qt">Segundo o Capítulo 41 (Figura 41-22), o mecanismo molecular especifico que explica o LUF em mulheres com endometriose e:</div>
+    <label class="qo"><input type="radio" name="q6a" value="a"> Aumento das prostaglandinas peritoneais que inibem a enzima colagenase folicular</label>
+    <label class="qo"><input type="radio" name="q6a" value="b"> Deficiencia documentada de receptores de LH nos foliculos de Graaf — iniciando na semana pre-menstrual e persistindo nas primeiras 2 semanas do ciclo seguinte</label>
+    <label class="qo"><input type="radio" name="q6a" value="c"> Aderencias peritoneais que mecanicamente impedem a ruptura da superficie folicular</label>
+    <label class="qo"><input type="radio" name="q6a" value="d"> Anticorpos anti-zona pelucida produzidos pelos implantes de endometriose</label>
+    <div class="qr" id="r6a"></div>
+  </div>
+  <div class="qq"><div class="qnum">Questao 02</div><div class="qt">Na Zona 2 gestacional (semanas 5-8), o valor minimo de progesterona pelo normograma NPT e:</div>
+    <label class="qo"><input type="radio" name="q6b" value="a"> Maior ou igual a 10 ng/mL</label>
+    <label class="qo"><input type="radio" name="q6b" value="b"> Maior ou igual a 25 ng/mL</label>
+    <label class="qo"><input type="radio" name="q6b" value="c"> Maior ou igual a 40 ng/mL</label>
+    <label class="qo"><input type="radio" name="q6b" value="d"> Maior ou igual a 60 ng/mL</label>
+    <div class="qr" id="r6b"></div>
+  </div>
+  <button class="cbtn" onclick="chk(6,{q6a:'b',q6b:'b'})">Verificar Respostas</button>
+  </div>
+  </div>
+  <div class="mnav"><button class="nbtn" onclick="go(5)">Modulo 5</button><span style="font-size:11px;color:var(--sage)">Modulo 6 de 9</span><button class="nbtn pri" onclick="go(7)">Proximo</button></div>
+</div>
+
+<!-- MODULE 7 -->
+<div class="mod" id="mod-7">
+  <div class="mhdr" data-n="07"><div class="mtag">Modulo 07 · NPT Perinatal</div>
+  <h2>NaProTecnologia Perinatal e Cuidados Fetais</h2>
+  <p class="desc">Aplicar a datacao gestacional pelo ETC com dados de precisao do PPVI, os normogramas de suporte de progesterona por Zonas 1-4, o protocolo completo de prevencao de prematuridade e o modelo Perinatal Hospice.</p>
+  <div class="mmeta"><div class="mp">6 secoes</div><div class="mp">2 casos</div><div class="mp">Quiz</div></div></div>
+  <div class="mbody">
+
+  <div class="sec"><h3><span class="ic">📅</span>7.1 Datacao Gestacional pelo Dia Apice — Capitulo 53</h3>
+  <p>Williams Obstetrics e citado por Hilgers: "Precise knowledge of the age of the fetus is imperative for ideal obstetrical management". E critica que a obstetrícia moderna ainda data pela DUM — assumindo ovulacao no 14 dia — que e incorreto para a maioria das mulheres. Dados do PPVI (N=193 ciclos): targeting preciso ou avaliacao razoavel em 96,9% dos casos.</p>
+  <div class="pbox"><h4>Metodo NPT de Datacao — ETC e ETA (Capitulo 53)</h4>
+    <div class="pstep"><div class="psn">1</div><div class="psc"><strong>Identificar atos de intercurso na janela fertil (grafico CrMS)</strong><span>Qualquer ato nos dias P-2, P-1, P, P+1 e P+2 e candidato a concepcao.</span></div></div>
+    <div class="pstep"><div class="psn">2</div><div class="psc"><strong>Calcular o ETC (Estimated Time of Conception)</strong><span>ETC = ponto medio entre o primeiro e o ultimo ato na janela fertil. Se ponto medio cair entre dois dias, selecionar o dia par.</span></div></div>
+    <div class="pstep"><div class="psn">3</div><div class="psc"><strong>Calcular a ETA (data provavel do parto)</strong><span>ETA = ETC menos 3 meses mais 7 dias. Esta formula calcula 38 semanas de gestacao fetal (idade fetal verdadeira) — 2 semanas mais curta que a gestacional pela DUM (40 semanas).</span></div></div>
+    <div class="pstep"><div class="psn">4</div><div class="psc"><strong>Vantagem clinica documentada</strong><span>Reducao de diagnosticos equivocados de "pos-datismo" — que levam a inducoes desnecessarias. Melhor interpretacao de marcadores bioquimicos de rastreamento de trissomias (corrigidos para a idade gestacional real).</span></div></div>
+  </div>
+  </div>
+
+    <div class="cgrid">
+    <div class="card"><h4>Idade Fetal vs. Gestacional</h4><p>A idade fetal (38 semanas da concepção) é 2 semanas menor que a gestacional (40 semanas da DUM). O ETC pelo CrMS calcula a idade fetal real — diagnósticos de "pós-datismo" são frequentemente iatrogênicos.</p></div>
+    <div class="card"><h4>Impacto nos Rastreamentos</h4><p>Os marcadores bioquímicos de rastreamento de trissomias (AFP, β-hCG, PAPP-A) são corrigidos para a idade gestacional. Uma datação 2 semanas equivocada pela DUM pode gerar falso-positivo ou falso-negativo de rastreamento.</p></div>
+    <div class="card"><h4>Redução de Induções Iatrogênicas</h4><p>Diagnósticos equivocados de "pós-datismo" por datação incorreta pela DUM são a causa mais frequente de induções desnecessárias — com todos os seus riscos maternos e fetais associados.</p></div>
+  </div>
+  <div class="sec"><h3><span class="ic">💉</span>7.2 Suporte de Progesterona na Gestacao — Capitulos 54 e 55</h3>
+  <p>Capitulo 55 revisa a seguranca da progesterona isomolecular na gestacao: nenhuma evidencia de malformacoes fetais apos decadas de uso. Contrariamente, evidencia de neuroproteção em prematuros expostos (mecanismo via receptores GABA-A no SNC fetal). Distingue claramente da medroxiprogesterona acetato (MPA), que tem perfil de seguranca distinto e nao deve ser usada para suporte gestacional.</p>
+  <div class="callout"><div class="lbl">Normogramas Gestacionais de Progesterona</div><p>Construidos a partir de tres populacoes: controles normais (gestacoes sem intercorrencias), gestacoes com historia de problemas reprodutivos, e grupos com aborto em curso, placenta previa, prematuridade e sofrimento fetal. A referenciacao contra desfechos documentados torna os limites clinicamente robustos — nao arbitrarios.</p></div>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🏥</span>7.3 Prevencao de Prematuridade — Capitulo 56</h3>
+  <table class="tbl"><thead><tr><th>Intervencao</th><th>Dose/Protocolo</th><th>Indicacao</th><th>Nivel de Evidencia</th></tr></thead>
+  <tbody>
+    <tr><td>17-OHPC IM semanal</td><td>250mg IM, 16 a 36 semanas</td><td>Historia de parto prematuro espontaneo anterior</td><td>Alta — RCT confirma reducao de 34% na recorrencia</td></tr>
+    <tr><td>Progesterona vaginal</td><td>200mg a noite</td><td>Colo curto menor ou igual a 25mm em USG TV entre 16-24 semanas</td><td>Alta — meta-analise confirma reducao de prematuridade</td></tr>
+    <tr><td>Cerclagem cervical</td><td>Sutura cirurgica</td><td>Colo menor ou igual a 15mm ou historia de incompetencia cervical</td><td>Moderada — indicacao individualizada</td></tr>
+    <tr><td>Monitoracao uterina domiciliar (HUAM)</td><td>2x por dia com transmissao de dados</td><td>Gestantes de alto risco maior ou igual a 24 semanas</td><td>Moderada — permite intervencao precoce</td></tr>
+    <tr><td>Terbutalina</td><td>Pump subcutanea continua</td><td>Contracoes prematuras com colo integro — curto prazo</td><td>Moderada — tocolitico de ponte; monitoramento cardiaco materno</td></tr>
+    <tr><td>Fibronectina fetal cervicovaginal</td><td>Swab cervicovaginal maior que 22 semanas</td><td>Rastreamento em sintomaticas</td><td>Alta — VPN maior que 99% se negativo</td></tr>
+  </tbody></table>
+  </div>
+
+  <div class="sec"><h3><span class="ic">📷</span>7.4 Ultrassom 3D e Humanizacao — Capitulo 52</h3>
+  <p>O Capitulo 52 documenta o uso da ultrassonografia volumetrica 3D nao apenas como ferramenta diagnostica, mas como instrumento de humanizacao. As imagens do nascituro em diferentes idades gestacionais (9, 11, 15, 24, 28, 32 e 35 semanas) documentam a continuidade do desenvolvimento humano de forma visualmente impactante — transformando as decisoes clinicas em contextos de diagnostico adverso.</p>
+  </div>
+
+  <div class="sec"><h3><span class="ic">💜</span>7.5 Anomalias Letais e Perinatal Hospice — Capitulo 60</h3>
+  <p>Diagnosticos pre-natais de anomalias "incompativeis com a vida" frequentemente carregam incerteza diagnostica significativa. O Perinatal Hospice oferece o que o aborto nao pode: tempo para confirmacao diagnostica, preparacao emocional e espiritual, e a experiencia de ser mae — mesmo que brevemente.</p>
+  <ul>
+    <li>Confirmacao diagnostica rigorosa (amniocentese + USG 3D + ecocardiograma fetal) antes de qualquer decisao</li>
+    <li>Equipe multidisciplinar: obstetra, neonatologista paliativista, psicologo, capelao</li>
+    <li>Planejamento detalhado do parto: local, pessoas presentes, decisao sobre ressuscitacao vs. conforto</li>
+    <li>Rituais de humanizacao: projeto "Now I Lay Me Down to Sleep" (fotografia profissional), moldes de maos e pes, certidao de nascimento</li>
+    <li>Grupo de suporte de luto com outras familias que vivenciaram perda perinatal</li>
+  </ul>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🏥</span>Caso Clinico 7.1</h3>
+  <div class="cs"><div class="csh"><div class="badge">Caso Clinico</div><h4>Prematuridade recorrente (28 e 30 semanas) — protocolo NPT: parto a 37 semanas</h4></div>
+  <div class="csb"><div class="csrow">
+    <div class="css"><h5>Apresentacao</h5><p>Mulher de 31 anos, 2 partos prematuros anteriores: 28 semanas (obito neonatal) e 30 semanas (RN sobrevivente com sequelas respiratorias). Na ultima gestacao: progesterona vaginal prescrita, sem HUAM ou cerclagem. Parto em 30 semanas mesmo assim.</p></div>
+    <div class="css"><h5>Avaliacao Pre-Concepcional NPT</h5><p>MCS 5,6. Sigma P = 33 ng/mL. TSH: 3,8 mUI/L. Anti-TPO: 142 UI/mL (Hashimoto). Cultura vaginal: Streptococcus agalactiae positivo.</p></div>
+  </div><div class="csrow">
+    <div class="css"><h5>Protocolo de Prematuridade</h5><p>LT4 (TSH menor que 2,0). Tratamento de Streptococcus. Na gestacao: 17-OHPC 250mg IM/semana desde 16a semana. HUAM 2x por dia desde 22a semana. USG TV cervicometria a cada 2 semanas. P vaginal adicional ao detectar colo de 21mm na 20a semana.</p></div>
+    <div class="css"><h5>Desfecho</h5><p>HUAM alertou contracoes na 32a semana — intervencao imediata com terbutalina + P IM adicional + hospitalizacao por 48h. Parto na 37a semana. RN 2,8kg, Apgar 9/10, sem necessidade de UTI neonatal.</p></div>
+  </div></div></div>
+  </div>
+
+  <div class="qbox"><h3>Avaliacao — Modulo 7</h3><p class="qi">Questoes sobre NPT perinatal.</p>
+  <div class="qq"><div class="qnum">Questao 01</div><div class="qt">A formula NPT para calcular a ETA (data provavel do parto) a partir do ETC e:</div>
+    <label class="qo"><input type="radio" name="q7a" value="a"> ETA = ETC mais 40 semanas</label>
+    <label class="qo"><input type="radio" name="q7a" value="b"> ETA = ETC menos 3 meses mais 7 dias (equivalente a 38 semanas de gestacao fetal)</label>
+    <label class="qo"><input type="radio" name="q7a" value="c"> ETA = DUM mais 280 dias</label>
+    <label class="qo"><input type="radio" name="q7a" value="d"> ETA = Dia Apice mais 266 dias</label>
+    <div class="qr" id="r7a"></div>
+  </div>
+  <div class="qq"><div class="qnum">Questao 02</div><div class="qt">A 17-OHPC IM semanal e indicada na prevencao de prematuridade em:</div>
+    <label class="qo"><input type="radio" name="q7b" value="a"> Todas as primiparas com colo menor ou igual a 35mm</label>
+    <label class="qo"><input type="radio" name="q7b" value="b"> Gestantes com historia documentada de parto prematuro espontaneo anterior — RCT confirma reducao de 34% na recorrencia</label>
+    <label class="qo"><input type="radio" name="q7b" value="c"> Gestantes com gestacao gemelar, independentemente de historico</label>
+    <label class="qo"><input type="radio" name="q7b" value="d"> Sempre que o colo for menor ou igual a 25mm, como alternativa a progesterona vaginal</label>
+    <div class="qr" id="r7b"></div>
+  </div>
+  <button class="cbtn" onclick="chk(7,{q7a:'b',q7b:'b'})">Verificar Respostas</button>
+  </div>
+  </div>
+  <div class="mnav"><button class="nbtn" onclick="go(6)">Modulo 6</button><span style="font-size:11px;color:var(--sage)">Modulo 7 de 9</span><button class="nbtn pri" onclick="go(8)">Proximo</button></div>
+</div>
+
+<!-- MODULE 8 -->
+<div class="mod" id="mod-8">
+  <div class="mhdr" data-n="08"><div class="mtag">Módulo 08 · Cirurgia NaPro</div>
+  <h2>Cirurgia Pélvica e Reconstrutiva NaPro</h2>
+  <p class="desc">Dominar a laparoscopia near-contact, as 6 técnicas anti-aderência documentadas nos Capítulos 67 e 81, a cirurgia PEARS completa para endometriose (peritoneal, intestinal), SOP, trompas, ectópica e dor pélvica.</p>
+  <div class="mmeta"><div class="mp">7 seções</div><div class="mp">2 casos clínicos</div><div class="mp">Quiz</div></div></div>
+  <div class="mbody">
+
+  <div class="sec"><h3><span class="ic">🔭</span>8.1 Laparoscopia Near-Contact e Atlas Visual — Caps. 62–65</h3>
+  <p>A NCL mantém o laparoscópio a 2–4cm da superfície peritoneal (vs. 20–30cm na convencional). Esta proximidade permite identificar lesões de endometriose atípicas invisíveis à distância. O Capítulo 64 (com Dr. Dan Martin) documenta as variadas apresentações laparoscópicas da endometriose com correlação histopatológica.</p>
+  <table class="tbl"><thead><tr><th>Aspecto Laparoscópico (Cap. 64)</th><th>Descrição</th><th>Correlação Histológica</th></tr></thead>
+  <tbody>
+    <tr><td>Lesões negras/"powder burn"</td><td>Áreas escuras puckered — mais fáceis de ver e biopsiar. Mistura difusa de fibrose, estroma, hemorragia e macrófagos com hemossiderina</td><td>Endometriose clássica com estroma e glândulas</td></tr>
+    <tr><td>Lesões brancas cicatriciais</td><td>Áreas fibróticas com glândulas profundas, debris intraluminal marrom/preto</td><td>Fibrose extensa com glândulas esparsas</td></tr>
+    <tr><td>Pólipos vermelhos (red polyps)</td><td>0,4–7mm, altamente vascularizados, associados a áreas fibróticas adjacentes</td><td>Glândulas endometriais e estroma com alta vascularidade</td></tr>
+    <tr><td>Vesículas claras/transparentes</td><td>Vesículas dilatadas — SOMENTE visíveis mudando o ângulo de luz na NCL. NUNCA vistas à laparoscopia panorâmica convencional</td><td>Glândulas dilatadas dentro de fibrose — endometriose precoce/ativa</td></tr>
+    <tr><td>Petéquias e eritema focal</td><td>Microlesões de 1–2mm, invisíveis sem NCL. Alta densidade no fundo-de-saco de Douglas</td><td>Microimplantes superficiais ativos — frequentemente subestimados</td></tr>
+  </tbody></table>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🛡️</span>8.2 As 6 Técnicas Anti-Aderência — Caps. 67 e 81</h3>
+  <div class="cgrid">
+    <div class="card"><h4>1. Fios Prolene (Polipropileno)</h4><p>Fio não absorvível de escolha. Fios absorvíveis (Vicryl, categute) geram reação inflamatória durante reabsorção — ativando fibroblastos e iniciando a cascata de aderências. Prolene 4-0 para ovário; Prolene 3-0 para útero e peritônio.</p></div>
+    <div class="card"><h4>2. Irrigação Heparinizada Contínua</h4><p>Soro fisiológico + 5.000 UI/L de heparina, irrigação contínua durante toda a cirurgia. Remove sangue e débris inflamatórios que iniciam a cascata fibrinolítica. Volume total: 3–5 litros por procedimento complexo.</p></div>
+    <div class="card"><h4>3. Gore-Tex (ePTFE)</h4><p>Membrana de politetrafluoretileno expandido colocada sobre superfícies cruentas adjacentes. Removida em second-look laparoscopy após 7–10 dias. Dados Cap. 73: "tubes and ovaries completely free of adhesions and perfectly mobile" ao second-look.</p></div>
+    <div class="card"><h4>4. Interceed (Celulose Oxidada Regenerada)</h4><p>Barreira absorvível — dissolve em 7–14 dias. Alternativa quando second-look não é viável. Aplicada sobre trompas após cirurgia — documentada na Figura 73-37 do livro.</p></div>
+    <div class="card"><h4>5. Hemostasia de Precisão a Laser</h4><p>Laser CO₂ em superpulse de 3 watts de potência (não contínuo) — minimiza dano térmico lateral ao tecido adjacente. Carbonização excessiva = inflamação = aderências. Documentado no Capítulo 73.</p></div>
+    <div class="card"><h4>6. Dextran 70% (Hyskon)</h4><p>100cc colocados na cavidade pélvica ao final de cada procedimento e ao final do second-look laparoscopy. Barreira hidrodinâmica durante os primeiros 5–7 dias de cicatrização inicial. Documentado na Figura 73-47 do livro.</p></div>
+  </div>
+  </div>
+
+  <div class="sec"><h3><span class="ic">✂️</span>8.3 PEARS — Excisão e Reconstrução Pélvica — Caps. 70–75</h3>
+  <table class="tbl"><thead><tr><th>PEARS Para</th><th>Cap.</th><th>Técnica Central</th><th>Detalhe Específico do Livro</th></tr></thead>
+  <tbody>
+    <tr><td>Endometriose Peritoneal e Ovariana</td><td>70</td><td>Excisão a laser CO₂ ou fria com margens livres. Cistectomia de endometrioma preservando córtex</td><td>Gore-Tex sobre ovário operado; não usar energia alta sobre o córtex remanescente</td></tr>
+    <tr><td>Endometriose Intestinal (Ginecologista)</td><td>71</td><td>Excisão de nódulos superficiais do retossigmóide por plano serosa-muscular</td><td>Sutura primária com Prolene imbricante usando epiploic fat tags para reperitonização</td></tr>
+    <tr><td>Endometriose Intestinal (Cirurgião Geral)</td><td>72</td><td>Anastomose intestinal para nódulos profundos ou constrictivos</td><td>Abordagem combinada; anatomia do mesoreto preservada; melanose coli como diagnóstico diferencial</td></tr>
+    <tr><td>Aderências Extensas</td><td>73</td><td>Lise por plano — ureteres identificados antes de qualquer lise pélvica densa</td><td>Stents ureterais preventivos; micro-hemostat para liberação fimbrial (Figura 73-28 do livro)</td></tr>
+    <tr><td>Miomectomia</td><td>74</td><td>Laparoscópica ou por laparotomia, fechamento em múltiplas camadas com Prolene</td><td>20–30% das mulheres entre 30–50 anos têm miomas; 60–80% dos miomas gestacionais não aumentam</td></tr>
+    <tr><td>Ressecção em Cunha Ovariana (SOP)</td><td>75</td><td>Ressecção de 1/3–1/2 do volume ovariano com laser CO₂; fechamento com Prolene 4-0; Gore-Tex</td><td>Second-look em 7–10 dias; taxa de ovulação espontânea 60–80% pós-procedimento</td></tr>
+  </tbody></table>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🔗</span>8.4 Cirurgia Tubária e Gravidez Ectópica — Caps. 76–78</h3>
+  <p>O Capítulo 78 é eticamente diferenciado: Hilgers detalha os critérios para distinguir a presença ou ausência de atividade cardíaca embrionária antes de qualquer procedimento — com implicação ética direta na escolha da abordagem.</p>
+  <ul>
+    <li><strong>Salpingostomia linear:</strong> incisão sobre o local de implantação, remoção do embrião, hemostasia — preserva a trompa. Eticamente preferida se embrião sem atividade cardíaca e trompa sem comprometimento grave</li>
+    <li><strong>Salpingectomia:</strong> remoção da trompa gravemente comprometida — tratamento do órgão doente, não eliminação direta do embrião</li>
+    <li><strong>Reimplantação tubária:</strong> documentada por Hilgers em casos selecionados — ainda experimental mas tecnicamente possível</li>
+    <li><strong>Metotrexato:</strong> uso sobre embrião vivo tem implicações morais distintas do uso após confirmação de morte embrionária — discussão ética explícita no capítulo</li>
+  </ul>
+  </div>
+
+  <div class="sec"><h3><span class="ic">😣</span>8.5 Dor Pélvica Crônica e LUNA — Capítulo 80</h3>
+  <p>A LUNA (Laparoscopic Uterosacral Nerve Ablation) é a ablação dos nervos uterossacrais por laser — eles conduzem a maioria das fibras de dor uterina visceral. Resultado documentado: alívio significativo da dismenorreia em 60–80% das pacientes com dor de origem uterina central. Deve ser acompanhada do tratamento da causa subjacente (excisão de endometriose) — LUNA isolada sem excisão tem resultados inferiores e não duradouros.</p>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🏥</span>Caso Clínico 8.1</h3>
+  <div class="cs"><div class="csh"><div class="badge">Caso Clínico</div><h4>Endometriose grau IV com nódulo retossigmóide — PEARS combinada evita histerectomia</h4></div>
+  <div class="csb"><div class="csrow">
+    <div class="css"><h5>Apresentação</h5><p>Mulher de 34 anos, endometriose grau IV em 2 laparoscopias anteriores com ablação a laser. Recorrência em 8 e 14 meses. Dor 8/10, disquezia severa, dispareunia profunda. Proposta de histerectomia pelo ginecologista anterior.</p></div>
+    <div class="css"><h5>NCL Pré-Operatória</h5><p>Endometriose peritoneal extensa (invisível às laparoscopias anteriores por não usar NCL), endometrioma ovariano esquerdo 4cm, nódulo retossigmóide de 3cm infiltrativo, endometriose uterossacra bilateral, cul-de-sac parcialmente obliterado. Ureteres marcados com stents.</p></div>
+  </div><div class="csrow">
+    <div class="css"><h5>Cirurgia PEARS Combinada</h5><p>Equipe: ginecologista NPT + cirurgião geral. Excisão completa peritoneal (NCL-guiada), cistectomia endometrioma (córtex preservado), excisão do nódulo retossigmóide com anastomose primária com Prolene, LUNA bilateral. Gore-Tex + Interceed. Duração: 4,5h.</p></div>
+    <div class="css"><h5>Desfecho</h5><p>Second-look em 9 dias: "tubes and ovaries completely free of adhesions" (conforme documentado na Figura 73-42–47 do livro). Progesterona P+3 por 6 meses. Dor: 8/10 → 1/10 em 3 meses. MCS: 3,2 → 7,8. Gestação natural em 7 meses. Histerectomia evitada.</p></div>
+  </div></div></div>
+  </div>
+
+
+  <div class="sec"><h3><span class="ic">📋</span>8.6 Pós-Operatório e Seguimento — Capítulo 82</h3>
+  <p>O Capítulo 82 — "Postoperative Care and the Management of Complications" — documenta os protocolos de cuidado pós-cirúrgico e dados de complicações comparativos das séries do PPVI.</p>
+  <div class="pbox"><h4>Protocolo Pós-Operatório NPT — Laparoscopia</h4>
+    <div class="pstep"><div class="psn">D0</div><div class="psc"><strong>Alta Hospitalar em 23–48h</strong><span>Critérios: dor controlada com analgésico oral, deambulação, tolerância alimentar. Analgesia: ibuprofeno 600mg 8/8h + paracetamol 1g 6/6h. Evitar AINES após procedimentos intestinais.</span></div></div>
+    <div class="pstep"><div class="psn">D7-10</div><div class="psc"><strong>Second-Look Laparoscopy (se Gore-Tex utilizado)</strong><span>Remoção do Gore-Tex. Avaliação das superfícies operadas. Documentação fotográfica para comparação. Colocação de Hyskon 100cc para barreira adicional. "Tubes and ovaries completely free of adhesions" — resultado documentado no Capítulo 73.</span></div></div>
+    <div class="pstep"><div class="psn">D30</div><div class="psc"><strong>Consulta de Retorno</strong><span>Avaliação do gráfico CrMS pós-operatório (primeiro ciclo). Verificar melhora do MCS. TEB desaparecendo é primeiro sinal de resposta. Perfil hormonal pós-Ápice se indicado. Iniciar ou continuar suporte lúteo.</span></div></div>
+    <div class="pstep"><div class="psn">3–6m</div><div class="psc"><strong>Seguimento Médio Prazo</strong><span>Avaliação de 3–4 ciclos de gráfico para confirmar melhora sustentada do MCS e desaparecimento do TEB. Se recorrência do TEB: suspeitar de endometriose residual. MCS como monitor de resposta cirúrgica.</span></div></div>
+  </div>
+  <table class="tbl"><thead><tr><th>Parâmetro</th><th>Laparoscopia NPT</th><th>Laparotomia NPT</th></tr></thead>
+  <tbody>
+    <tr><td>Alta hospitalar</td><td>23–48 horas</td><td>3–5 dias</td></tr>
+    <tr><td>Retorno às atividades leves</td><td>5–7 dias</td><td>4–6 semanas</td></tr>
+    <tr><td>Taxa de conversão lap→laparotomia</td><td>2–5% nas séries PPVI</td><td>N/A</td></tr>
+    <tr><td>Complicações maiores (lesão ureteral/intestinal)</td><td>&lt; 2%</td><td>3–5%</td></tr>
+    <tr><td>Formação de aderências pós-op (técnica adhesion-free)</td><td>Muito baixa — confirmada no second-look</td><td>Baixa vs. convencional</td></tr>
+  </tbody></table>
+  </div>
+
+  <div class="qbox"><h3>Avaliação — Módulo 8</h3><p class="qi">Questões sobre cirurgia pélvica NaPro.</p>
+  <div class="qq"><div class="qnum">Questão 01</div><div class="qt">Por que a laparoscopia near-contact (NCL) identifica lesões de endometriose que a laparoscopia convencional sistematicamente perde?</div>
+    <label class="qo"><input type="radio" name="q8a" value="a"> Porque utiliza gás hélio em vez de CO₂, melhorando a transparência óptica</label>
+    <label class="qo"><input type="radio" name="q8a" value="b"> Porque o laparoscópio é mantido a 2–4cm da superfície (vs. 20–30cm na convencional), permitindo visualizar vesículas claras de 1–2mm, petéquias e microimplantes invisíveis à distância</label>
+    <label class="qo"><input type="radio" name="q8a" value="c"> Porque utiliza ampliação de 50× em vez da convencional de 10×</label>
+    <label class="qo"><input type="radio" name="q8a" value="d"> Porque é realizada sem insuflação, evitando distorção das estruturas pélvicas</label>
+    <div class="qr" id="r8a"></div>
+  </div>
+  <div class="qq"><div class="qnum">Questão 02</div><div class="qt">Segundo os dados documentados no Capítulo 73, o resultado ao second-look laparoscopy após PEARS com Gore-Tex foi:</div>
+    <label class="qo"><input type="radio" name="q8b" value="a"> Aderências moderadas esperadas — Gore-Tex reduz mas não elimina</label>
+    <label class="qo"><input type="radio" name="q8b" value="b"> "Tubes and ovaries completely free of adhesions and perfectly mobile" — cul-de-sac completamente aberto, tubas pérvias ao índigo-carmin</label>
+    <label class="qo"><input type="radio" name="q8b" value="c"> Aderências mínimas em 60% dos casos — resultado aceitável</label>
+    <label class="qo"><input type="radio" name="q8b" value="d"> Resultado variável dependendo da extensão da endometriose inicial</label>
+    <div class="qr" id="r8b"></div>
+  </div>
+  <button class="cbtn" onclick="chk(8,{q8a:'b',q8b:'b'})">Verificar Respostas</button>
+  </div>
+  </div>
+  <div class="mnav"><button class="nbtn" onclick="go(7)">← Módulo 7</button><span style="font-size:11px;color:var(--sage)">Módulo 8 de 9</span><button class="nbtn pri" onclick="go(9)">Próximo →</button></div>
+</div>
+
+<!-- MODULE 9 -->
+<div class="mod" id="mod-9">
+  <div class="mhdr" data-n="09"><div class="mtag">Módulo 09 · Implementação e Futuro</div>
+  <h2>Implementação Integrada, Farmácia de Manipulação e o Futuro da NPT</h2>
+  <p class="desc">Compreender a infraestrutura profissional completa da NPT, o papel indispensável do farmacêutico de manipulação segundo a Dra. Reed-Kane, os protocolos de referência rápida e a visão tecnológica de futuro de Hilgers.</p>
+  <div class="mmeta"><div class="mp">6 seções</div><div class="mp">Quiz final</div><div class="mp">Certificado</div></div></div>
+  <div class="mbody">
+
+  <div class="sec"><h3><span class="ic">🤝</span>9.1 A Aliança Médico-FCP-Enfermagem — Caps. 83, 84 e 85</h3>
+  <div class="cmp">
+    <div class="cc"><div class="cch">Médico Consultor NPT (CNFPMC)</div>
+      <div class="cci">Diagnóstico e prescrição — responsabilidade médica legal</div>
+      <div class="cci">Interpreta o gráfico CrMS com perspectiva clínica integrativa</div>
+      <div class="cci">Solicita e interpreta perfil hormonal pós-Ápice + USG seriada</div>
+      <div class="cci">Prescreve hormônios isomoleculares; indica cirurgia quando necessário</div>
+      <div class="cci">Certificação CNFPMC pelo PPVI — qualquer especialidade médica pode certificar</div>
+    </div>
+    <div class="cc"><div class="cch">FertilityCare Practitioner (CFCP)</div>
+      <div class="cci">Educação, suporte e acompanhamento do casal no uso do CrMS</div>
+      <div class="cci">Identifica padrões anômalos no gráfico e encaminha ao médico</div>
+      <div class="cci">Profissão de saúde aliada — programa de formação de 13 meses</div>
+      <div class="cci">Primeiro e principal ponto de contato do casal com a NPT</div>
+      <div class="cci">Certificação CFCP pela AAFCP</div>
+    </div>
+  </div>
+  <p>Cap. 85 (Linda Cady, RN, CFCP): satisfação profissional notavelmente alta das enfermeiras NPT — atribuída ao cuidado integral e humanizado. Cap. 83 (Dr. Peter Danis, Medicina de Família): 5 anos de NPT em atenção primária com redução de 60% nas prescrições de anticoncepcionais hormonais e 40% dos casos de infertilidade resolvidos sem necessidade de especialista.</p>
+  </div>
+
+  <div class="sec"><h3><span class="ic">💊</span>9.2 O Farmacêutico de Manipulação — Capítulo 37</h3>
+  <p>Escrito pela Dra. Dana Reed-Kane, Pharm.D., FCP, CNFP — simultaneamente farmacêutica manipuladora certificada, FertilityCare Practitioner e Consultora NPT. Perspectiva única e insubstituível.</p>
+  <div class="cgrid">
+    <div class="card"><h4>Por que a Manipulação é Estrutural</h4><p>Progesterona IM em óleo (50–600mg), cápsulas vaginais personalizadas (100–400mg), SRT3 (7,5–30mcg de liberação lenta), HCG em concentrações específicas — nenhum disponível como especialidade farmacêutica no Brasil. Sem manipulação, tratamentos essenciais da NPT são impossíveis.</p></div>
+    <div class="card"><h4>Controle de Qualidade</h4><p>Teor incorreto de progesterona = falha terapêutica. Critérios obrigatórios: certificação USP dos ativos, testes de conteúdo por HPLC, validação de dissolução para formulações de liberação modificada. A qualidade do composto impacta diretamente os resultados clínicos.</p></div>
+    <div class="card"><h4>História dos Hormônios Naturais</h4><p>Antes de 1938, toda farmácia era de manipulação. O abandono dos hormônios naturais foi motivado por interesses econômicos — os naturais não podem ser patenteados. O WHI (2002) reabriu o debate, gerando o renascimento da farmácia de manipulação hormonal em nível global.</p></div>
+    <div class="card"><h4>Parceria Clínica</h4><p>A relação médico-farmacêutico NPT não é prescrição/dispensação — é parceria clínica. O farmacêutico NPT deve compreender a fisiopatologia para preparar formulações corretas e alertar o médico sobre dosagens inadequadas ou interações.</p></div>
+  </div>
+  </div>
+
+  <div class="sec"><h3><span class="ic">📋</span>9.3 Protocolos de Referência Rápida — Capítulo 87</h3>
+  <table class="tbl"><thead><tr><th>Condição</th><th>Investigação Chave</th><th>1ª Linha</th><th>Escalada</th></tr></thead>
+  <tbody>
+    <tr><td>Endometriose</td><td>Laparoscopia NCL, Σ P, TEB, MCS &lt; 6</td><td>PEARS + P P+3 + HCG no Ápice</td><td>LUNA, CPRT prolongado, second-look</td></tr>
+    <tr><td>Defeito Lúteo I</td><td>Σ P &lt; 40, E2 adequado</td><td>P vaginal 200mg P+3</td><td>Aumentar dose; HCG no Ápice; investigar endometriose</td></tr>
+    <tr><td>Defeito Lúteo IV</td><td>Fase lútea &lt; 8 dias pós-Ápice</td><td>HCG 10.000 UI Ápice + P P+3</td><td>Clomifeno para maturação folicular; laparoscopia</td></tr>
+    <tr><td>SOP</td><td>LH/FSH &gt; 2, T elevada, HOMA-IR</td><td>Clomifeno 50mg D3-D7 + HCG + Metformina</td><td>HMG baixa dose; ressecção em cunha (Cap. 75)</td></tr>
+    <tr><td>Hipotireoidismo</td><td>TSH, T4L, T3L, Anti-TPO</td><td>LT4 (TSH alvo &lt; 2,0) ± SRT3</td><td>Ajustar dose a cada 6 semanas; monitorar MCS</td></tr>
+    <tr><td>TPM/PMDD</td><td>P+E2 × 5, diário sintomas × 2 ciclos</td><td>P 200mg/noite P+3 + LDN 1,5–4,5mg</td><td>B6 100mg + Mg 400mg; avaliar hipotireoidismo</td></tr>
+    <tr><td>RSA</td><td>Σ P, trombofilias, cariótipo, autoimune</td><td>Suporte por Zonas 1–4 + investigação etiológica</td><td>P IM se oral/vaginal insuficiente</td></tr>
+    <tr><td>Prematuridade</td><td>Cervicometria TV, culturas, fibronectina</td><td>17-OHPC 250mg IM/sem + HUAM + P vaginal</td><td>Cerclagem ≤ 15mm; hospitalização; corticoides fetais</td></tr>
+    <tr><td>PPD</td><td>Edinburgh Score, P sérica pós-parto</td><td>P IM 400mg ataque + desmame gradual 6 semanas</td><td>Suporte psicológico; reavaliação tireoidiana</td></tr>
+    <tr><td>LUF</td><td>USG seriado obrigatório</td><td>HCG 10.000 UI no Ápice + investigar endometriose</td><td>Laparoscopia NCL; PEARS se endometriose confirmada</td></tr>
+  </tbody></table>
+  </div>
+
+  <div class="sec"><h3><span class="ic">💰</span>9.4 Custo-Efetividade e Evidência Científica — Caps. 88 e 89</h3>
+  <div class="rdata"><div class="rtag">Comparativo NPT vs. FIV — Dados PPVI 2004 (Cap. 88)</div>
+    <div class="stats">
+      <div class="stat"><span class="n">60–80%</span><span class="l">Redução de custo por gestação<br>bem-sucedida (causas tratáveis)</span></div>
+      <div class="stat"><span class="n">&lt; 2%</span><span class="l">Taxa de gestação múltipla<br>com estimulação NPT</span></div>
+      <div class="stat"><span class="n">20–30%</span><span class="l">Taxa de gestação múltipla<br>em ciclos de FIV típicos</span></div>
+    </div>
+  </div>
+  <p>Cap. 89 — "Research End-notes": crítica ao duplo padrão de exigência científica. Práticas da medicina convencional foram adotadas sem RCTs e mostraram-se prejudiciais quando finalmente estudadas: WHI (2002) demonstrou que MPA + CEE aumentam câncer mamário e risco cardiovascular — práticas prescritas por décadas sem o nível de evidência agora exigido da NPT. O rigor científico deve ser aplicado com igual critério a todas as abordagens.</p>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🔮</span>9.5 O Futuro da NaProTecnologia — Capítulo 90</h3>
+  <div class="cgrid">
+    <div class="card"><h4>FertilityCare Computer Charting</h4><p>Sistema digital de gráficos com análise automatizada de padrões pelo algoritmo CrMS. Potencial de identificação precoce de anomalias por inteligência artificial treinada em grandes bases de dados de gráficos.</p></div>
+    <div class="card"><h4>Biossensores Eletrônicos</h4><p>Sensores wearable para detecção automatizada das propriedades reológicas do muco cervical (viscosidade, elasticidade, condutividade elétrica) — eliminando subjetividade da observação manual.</p></div>
+    <div class="card"><h4>Expansão Internacional</h4><p>Crescimento de centros FertilityCare em Europa, América Latina, África e Ásia. Desafio: adaptar cultural e linguisticamente sem perder a padronização científica que é a principal força do sistema.</p></div>
+    <div class="card"><h4>Reforma de Políticas</h4><p>Hilgers advoga por cobertura da NPT por sistemas de saúde públicos e privados, com base em custo-efetividade demonstrada. E pela proteção de objeção de consciência para médicos e farmacêuticos NPT.</p></div>
+  </div>
+  </div>
+
+  <div class="sec"><h3><span class="ic">🏥</span>Caso Clínico 9.1</h3>
+  <div class="cs"><div class="csh"><div class="badge">Caso Clínico</div><h4>Infertilidade após FIV — causas tratáveis diagnosticadas pela NPT (Dr. Phil Boyle, Cap. 50)</h4></div>
+  <div class="csb"><div class="csrow">
+    <div class="css"><h5>Apresentação</h5><p>Mulher de 36 anos, 3 ciclos de FIV falhados (2 embriões transferidos em cada). Diagnóstico do centro de FIV: "falha de implantação inexplicada". AMH: 1,8 ng/mL (limítrofe). O casal considerava adoção como único caminho.</p></div>
+    <div class="css"><h5>Avaliação NPT (Dr. Boyle)</h5><p>MCS médio de 4,2 pontos. TEB em todos os ciclos (5–6 dias). Fase lútea de 8 dias. Σ P = 26 ng/mL. USG seriado: LUF em 2/3 ciclos. Histeroscopia: pólipo endometrial de 8mm não relatado nos ciclos anteriores de FIV.</p></div>
+  </div><div class="csrow">
+    <div class="css"><h5>Diagnóstico Integrado</h5><p>Falha de implantação por: (1) pólipo endometrial não tratado, (2) defeito lúteo grave com endométrio inadequado, (3) LUF recorrente. Nenhuma dessas causas havia sido investigada nos 3 ciclos de FIV — que simplesmente transferia embriões para um ambiente uterino hostil.</p></div>
+    <div class="css"><h5>Tratamento e Desfecho</h5><p>Polipectomia histeroscópica. Suporte lúteo com P P+3. B6 + amoxicilina para melhora do muco. HCG no Ápice para prevenir LUF. Em 4 ciclos de tratamento: gestação espontânea natural. Parto a 39 semanas. Sem necessidade de novo ciclo de FIV.</p></div>
+  </div></div></div>
+  </div>
+
+
+  <div class="sec"><h3><span class="ic">🔬</span>9.5 Dados de Pesquisa e Publicações do PPVI</h3>
+  <p>O Instituto Pope Paul VI acumula mais de 80 publicações científicas em periódicos indexados desde os anos 1970. As principais áreas de pesquisa e seus achados mais impactantes documentados no livro:</p>
+  <div class="cgrid">
+    <div class="card"><h4>Efetividade do CrMS (Cap. 16)</h4><p>Taxa de uso-perfeito para evitar gestação: 99,5% por 100 mulheres-ano. Taxa de uso-típico: 96,8%. Estudo multicêntrico com 1.876 casais e 17.130 casal-meses de uso — maior base de dados em NFP do mundo.</p></div>
+    <div class="card"><h4>Precisão do Targeting Hormonal (Cap. 19)</h4><p>98,2% de targeting correto em 620 ciclos. 96,9% de precisão para estradiol periovulatório em 193 ciclos. Dados superiores a qualquer método convencional baseado em dias de calendário.</p></div>
+    <div class="card"><h4>MCS como Preditor (Cap. 86)</h4><p>MCS significativamente menor em mulheres com SAB, ectópica e prematuridade vs. controles. Diferença estatisticamente significativa (p=.0028 para SAB vs. fertilidade normal). Base para uso do MCS em estratificação de risco.</p></div>
+    <div class="card"><h4>Resultados de Infertilidade (Cap. 51)</h4><p>Em série de pacientes com infertilidade que falharam em múltiplos ciclos de FIV, o tratamento NPT resultou em taxa de gestação de 40–80% dependendo da causa — demonstrando que a falha da FIV não significa ausência de solução.</p></div>
+  </div>
+  </div>
+
+  <div class="qbox"><h3>Avaliação Final — Módulo 9</h3><p class="qi">Questões integradoras de todo o curso.</p>
+  <div class="qq"><div class="qnum">Questão 01</div><div class="qt">Por que a farmácia de manipulação é estruturalmente indispensável — não opcional — na prática NPT?</div>
+    <label class="qo"><input type="radio" name="q9a" value="a"> Porque é sempre mais barata que as farmácias comerciais</label>
+    <label class="qo"><input type="radio" name="q9a" value="b"> Porque produz hormônios isomoleculares em doses individualizadas (P IM em óleo, cápsulas vaginais personalizadas, SRT3, HCG específico) que não existem como especialidades farmacêuticas — sem ela, tratamentos essenciais da NPT são impossíveis</label>
+    <label class="qo"><input type="radio" name="q9a" value="c"> Porque a legislação brasileira exige manipulação para todos os hormônios reprodutivos</label>
+    <label class="qo"><input type="radio" name="q9a" value="d"> Para garantir que o médico controle o processo de produção dos medicamentos</label>
+    <div class="qr" id="r9a"></div>
+  </div>
+  <div class="qq"><div class="qnum">Questão 02</div><div class="qt">Qual dado do PPVI (Cap. 88) demonstra a vantagem de segurança da estimulação folicular NPT sobre a FIV?</div>
+    <label class="qo"><input type="radio" name="q9b" value="a"> Taxa de gestação NPT é 3× maior que a FIV em todas as idades</label>
+    <label class="qo"><input type="radio" name="q9b" value="b"> Taxa de gestação múltipla com estimulação NPT é &lt; 2%, vs. 20–30% na FIV — demonstrando que a abordagem de baixa dose NPT é significativamente mais segura para a mãe e os fetos</label>
+    <label class="qo"><input type="radio" name="q9b" value="c"> A NPT não tem nenhuma complicação cirúrgica, ao contrário da FIV</label>
+    <label class="qo"><input type="radio" name="q9b" value="d"> O custo por ciclo NPT é 50% menor em todos os países documentados</label>
+    <div class="qr" id="r9b"></div>
+  </div>
+  <div class="qq"><div class="qnum">Questão 03</div><div class="qt">Por que Hilgers cita o estudo WHI (2002) no Capítulo 89?</div>
+    <label class="qo"><input type="radio" name="q9c" value="a"> Como prova de que toda terapia hormonal deve ser evitada na menopausa</label>
+    <label class="qo"><input type="radio" name="q9c" value="b"> Como exemplo de que práticas da medicina convencional foram adotadas sem o nível de evidência exigido da NPT e depois mostraram-se prejudiciais — evidenciando o duplo padrão de rigor científico</label>
+    <label class="qo"><input type="radio" name="q9c" value="c"> Como confirmação de que todos os hormônios, naturais ou sintéticos, têm os mesmos riscos</label>
+    <label class="qo"><input type="radio" name="q9c" value="d"> Como justificativa para não usar nenhuma terapia hormonal na perimenopausa</label>
+    <div class="qr" id="r9c"></div>
+  </div>
+  <button class="cbtn" onclick="chk(9,{q9a:'b',q9b:'b',q9c:'b'})">Verificar Respostas</button>
+  </div>
+
+  <div class="cert-wrap">
+    <div class="ey">Instituto NaProTecnologia Brasil · Certificado de Conclusão</div>
+    <h3>Parabéns pela conclusão da formação!</h3>
+    <p>Você completou todos os 9 módulos da Formação Médica Completa em NaProTecnologia, com conteúdo fiel ao livro-texto de referência mundial do Dr. Thomas W. Hilgers.</p>
+    <button class="cert-btn" onclick="gerarCert()">Gerar Certificado de Conclusão ↗</button>
+  </div>
+  </div>
+  <div class="mnav"><button class="nbtn" onclick="go(8)">← Módulo 8</button><span style="font-size:11px;color:var(--sage)">Módulo 9 de 9</span><button class="nbtn pri" onclick="go('home')">Voltar ao Início</button></div>
+</div>
+
+</main>
+
+<script>
+const done=new Set();
+function go(id){
+  document.querySelectorAll('.mod').forEach(m=>m.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  const mid=id==='home'?'mod-home':'mod-'+id;
+  document.getElementById(mid).classList.add('active');
+  if(id==='home'){document.querySelector('.ni').classList.add('active');}
+  else{const n=document.getElementById('n'+id);if(n)n.classList.add('active');done.add(id);prog();}
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(window.innerWidth<920)closeSB();
+  return false;
+}
+function prog(){
+  const p=Math.round(done.size/9*100);
+  document.getElementById('pf').style.width=p+'%';
+  document.getElementById('pp').textContent=p+'%';
+  done.forEach(id=>{const n=document.getElementById('n'+id);if(n)n.classList.add('done');});
+}
+function chk(mod,ans){
+  Object.entries(ans).forEach(([q,ok])=>{
+    const sel=document.querySelector('input[name="'+q+'"]:checked');
+    const r=document.getElementById('r'+q);
+    if(!r)return;
+    r.style.display='block';
+    if(!sel){r.className='qr ng';r.textContent='Selecione uma resposta.';return;}
+    if(sel.value===ok){r.className='qr ok';r.textContent='Correto!';}
+    else{r.className='qr ng';r.textContent='Incorreto — revise o conteúdo desta seção.';}
+  });
+}
+function toggleSB(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('ovl').classList.toggle('show');}
+function closeSB(){document.getElementById('sidebar').classList.remove('open');document.getElementById('ovl').classList.remove('show');}
+function gerarCert(){
+  const w=window.open('','_blank');
+  const d=new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Certificado NPT</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;500&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{min-height:100vh;background:#f8f4ed;display:flex;align-items:center;justify-content:center;padding:40px;font-family:"Source Sans 3",sans-serif}.c{background:#fff;max-width:840px;width:100%;padding:80px;border:1.5px solid #c9942a;position:relative;text-align:center}.c::before{content:"";position:absolute;inset:12px;border:0.5px solid rgba(201,148,42,.3);pointer-events:none}.ey{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:#c9942a;font-weight:600;margin-bottom:32px}.h1{font-family:"Playfair Display",serif;font-size:52px;font-weight:700;color:#0f1a14;margin-bottom:6px}.sub{font-size:12px;color:#6b8f71;margin-bottom:44px;font-weight:300;letter-spacing:.05em;text-transform:uppercase}.ct{font-size:15px;color:#6b8f71;margin-bottom:16px}.nm{font-family:"Playfair Display",serif;font-size:38px;font-style:italic;color:#0f1a14;border-bottom:1px solid #c9942a;display:inline-block;padding-bottom:6px;min-width:440px;margin-bottom:44px}.cr{font-size:15px;color:#243b2d;font-weight:500;margin-bottom:10px}.dt{font-size:11.5px;color:#6b8f71;line-height:1.75;margin-bottom:52px}.ft{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(15,26,20,.08);padding-top:24px}.sl{border-top:1px solid #0f1a14;width:200px;margin:0 auto 8px}.sn{font-size:12.5px;color:#0f1a14;font-weight:600}.st{font-size:10px;color:#6b8f71;font-weight:300;margin-top:2px}.da{font-size:11px;color:#6b8f71}@media print{body{background:#fff;padding:0}.c{box-shadow:none}}</style></head><body><div class="c"><div class="ey">Certificado de Conclusão · Formação Médica em NaProTecnologia</div><div class="h1">NaProTecnologia</div><div class="sub">Formação Médica Completa · 9 Módulos</div><div class="ct">Certificamos que</div><div class="nm">Médico(a) Participante</div><div class="cr">concluiu com aproveitamento integral a Formação Completa em NaProTecnologia</div><div class="dt">Baseado em: The Medical &amp; Surgical Practice of NaProTECHNOLOGY<br>Thomas W. Hilgers, M.D. · Pope Paul VI Institute Press, Omaha, Nebraska, 2004<br><br>Módulos: Humanae Vitae e Filosofia · Sistema CrMS e Biomarcadores · Endocrinologia Reprodutiva<br>Patologias Sistêmicas · Terapêutica Hormonal · Infertilidade e RSA<br>NPT Perinatal · Cirurgia Pélvica · Implementação e Futuro</div><div class="ft"><div><div class="sl"></div><div class="sn">Dra. Vanessa Wendling</div><div class="st">Coordenadora do Curso</div></div><div class="da">'+d+'</div><div><div class="sl"></div><div class="sn">Instituto NaProTecnologia Brasil</div><div class="st">Certificação Profissional</div></div></div></div><script>window.onload=()=>window.print()<\/script></body></html>');
+}
+</script>
+</body>
+</html>
